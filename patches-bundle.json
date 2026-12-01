@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T17:29:58",
-  "description": "## [1.1.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.1.0...v1.1.1-dev.1) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* **Divya Bhaskar - Spoof Premium:** Added automatic API fallback system ([94feda3](https://github.com/darkbyteprojects/darkbyte-patches/commit/94feda333d3911c904c7cb48976e7190ed883b08))\n* **Divya Bhaskar - Spoof Premium:** Fixed secondary reload and remove selected API card from three dot dropdown menu ([7d43827](https://github.com/darkbyteprojects/darkbyte-patches/commit/7d43827830ee36f2d6ace8c8b2d5dace0ec5eb8c))\n* **Divya Bhaskar - Spoof Premium:** Move API switch to left side of whatsapp share icon ([9b18351](https://github.com/darkbyteprojects/darkbyte-patches/commit/9b18351f6393c1d57d2c7a98e7fc1e5a9b7d8592))\n* Fix release issues ([bf5cb2a](https://github.com/darkbyteprojects/darkbyte-patches/commit/bf5cb2aaf57eccc4b2e64a14183d85893b6eb200))",
-  "download_url": "https://github.com/darkbyteprojects/darkbyte-patches/releases/download/v1.1.1-dev.1/patches-1.1.1-dev.1.mpp",
+  "created_at": "2026-12-01T18:31:33",
+  "description": "## 1.0.0-dev.1 (2026-12-01)\n\n### ✨ New Features\n\n* **Divya Bhaskar:** Added 5 patches. ([2f6cb3e](https://github.com/darkbyteprojects/darkbyte-patches/commit/2f6cb3e49cc68500d8330af0af48191f24b1945a))\n\n### 🐛 Bug Fixes\n\n* **ci:** make gradlew executable and fix workflow indentation ([cf64ff3](https://github.com/darkbyteprojects/darkbyte-patches/commit/cf64ff38bececdd5b17243c3ef22de6bd6366010))",
+  "download_url": "https://github.com/darkbyteprojects/darkbyte-patches/releases/download/v1.0.0-dev.1/patches-1.0.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.1.1-dev.1"
+  "version": "1.0.0-dev.1"
 }

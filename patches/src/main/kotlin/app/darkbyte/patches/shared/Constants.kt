@@ -9,7 +9,7 @@ object Constants {
         name = "Divya Bhaskar",
         packageName = "com.ak.ta.divya.bhaskar.activity",
         apkFileType = ApkFileType.APK,
-        appIconColor = 0xE31E24, // DB red
+        appIconColor = 0xFE9723, // DB orange
         targets = listOf(
             AppTarget(
                 version = "17.2.0",

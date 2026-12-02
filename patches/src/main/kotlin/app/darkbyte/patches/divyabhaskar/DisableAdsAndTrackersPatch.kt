@@ -1,58 +1,8 @@
-package app.darkbyte.patches.dainikbhaskar
+package app.darkbyte.patches.divyabhaskar
 
 import app.darkbyte.patches.shared.Constants.DB_COMPATIBILITY
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-
-private object CrashlyticsFe2AsyncInitFingerprint : Fingerprint(
-    definingClass = "Lfe2;",
-    name = "a",
-    returnType = "V",
-    parameters = listOf("Lyoe;")
-)
-
-private object CrashlyticsFe2SyncInitFingerprint : Fingerprint(
-    definingClass = "Lfe2;",
-    name = "b",
-    returnType = "V",
-    parameters = listOf("Lyoe;")
-)
-
-private object BhaskarAnalyticsTrackFingerprint : Fingerprint(
-    definingClass = "Lzr0;",
-    name = "e",
-    returnType = "V",
-    parameters = listOf("Ljava/lang/String;", "Ljava/util/Map;")
-)
-
-private object BhaskarAnalyticsIdentifyFingerprint : Fingerprint(
-    definingClass = "Lzr0;",
-    name = "d",
-    returnType = "V",
-    parameters = listOf("Ljava/util/Map;")
-)
-
-private object NonDbTrackingFetchFingerprint : Fingerprint(
-    definingClass = "Ltj8;",
-    name = "fetchFromNetwork",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Lha2;")
-)
-
-private object FirebaseLogEventTaskFingerprint : Fingerprint(
-    definingClass = "Laxe;",
-    name = "a",
-    returnType = "V",
-    parameters = emptyList()
-)
-
-private object FirebaseUserIdTaskFingerprint : Fingerprint(
-    definingClass = "Lbwe;",
-    name = "a",
-    returnType = "V",
-    parameters = emptyList()
-)
 
 private val disableFirebaseAnalyticsPatch = patch {
     execute {
@@ -112,10 +62,45 @@ private val disableBhaskarServerTrackingPatch = patch {
     }
 }
 
+private val disableThirdPartyAndAppTrackersPatch = patch {
+    execute {
+        FacebookSdkFullyInitializeFingerprint.method.addInstructions(
+            0,
+            """
+                return-void
+            """
+        )
+        FacebookSdkAutoInitFingerprint.method.addInstructions(
+            0,
+            """
+                return-void
+            """
+        )
+        ComscoreAnalyticsStartFingerprint.method.addInstructions(
+            0,
+            """
+                return-void
+            """
+        )
+        MixpanelFlushFingerprint.method.addInstructions(
+            0,
+            """
+                return-void
+            """
+        )
+        AppEventTrackerFingerprint.method.addInstructions(
+            0,
+            """
+                return-void
+            """
+        )
+    }
+}
+
 @Suppress("unused")
 val disableFirebaseTrackingPatch = patch(
-    name = "Disable firebase tracking",
-    description = "Disables Firebase Analytics, Crashlytics, and Bhaskar server-side tracking.",
+    name = "Disable ads and trackers",
+    description = "Disables Firebase Analytics and Crashlytics, Mixpanel, Comscore, Facebook SDK, Bhaskar tracking, app event telemetry, and banner/AdManager ad loading.",
     default = true
 ) {
     compatibleWith(DB_COMPATIBILITY)
@@ -123,4 +108,5 @@ val disableFirebaseTrackingPatch = patch(
     dependsOn(disableFirebaseAnalyticsPatch)
     dependsOn(disableFirebaseCrashlyticsPatch)
     dependsOn(disableBhaskarServerTrackingPatch)
+    dependsOn(disableThirdPartyAndAppTrackersPatch)
 }

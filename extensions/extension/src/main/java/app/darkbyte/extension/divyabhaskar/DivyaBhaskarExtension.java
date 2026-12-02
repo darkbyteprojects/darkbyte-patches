@@ -1,10 +1,12 @@
-package app.darkbyte.extension.dainikbhaskar;
+package app.darkbyte.extension.divyabhaskar;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
@@ -24,20 +26,27 @@ import java.lang.reflect.Method;
 import java.util.Collection;
 
 @SuppressWarnings("unused")
-public final class DainikBhaskarExtension {
+public final class DivyaBhaskarExtension {
 
     private static final int API_BTN_TAG = 0x44420001;
     private static final int API_LABEL_TAG = 0x44420003;
+    private static final int COLOR_API_1_0 = Color.WHITE;
+    private static final int COLOR_API_2_0_LABEL = 0xCCFFFFFF;
+    private static final int COLOR_API_2_0_ICON = 0x99FFFFFF;
+
     private static volatile WeakReference<TextView> apiLabelRef = null;
     private static volatile boolean useApiV1 = false;
     private static volatile boolean isPinned = false;
     private static volatile boolean pendingRetry = false;
+    private static volatile boolean autoFallbackDoneForStory = false;
     private static volatile boolean isLoading = false;
     private static volatile long activeStoryId = Long.MIN_VALUE;
+    private static volatile String activeFetchedApiVersion = null;
     private static volatile WeakReference<Object> fragmentRef = null;
     private static volatile WeakReference<Object> viewModelRef = null;
     private static volatile WeakReference<ImageView> apiButtonRef = null;
     private static volatile Method refreshMethod = null;
+
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static final Runnable LOADING_TIMEOUT_RUNNABLE = new Runnable() {
         @Override
@@ -46,7 +55,7 @@ public final class DainikBhaskarExtension {
         }
     };
 
-    private DainikBhaskarExtension() {
+    private DivyaBhaskarExtension() {
     }
 
     public static void onFetchStarted() {
@@ -75,34 +84,42 @@ public final class DainikBhaskarExtension {
                 useApiV1 = false;
                 isPinned = false;
                 pendingRetry = false;
+                autoFallbackDoneForStory = false;
+                activeFetchedApiVersion = null;
             }
 
             boolean isLocked = isDtoLocked(dtoObj);
 
+            // Manual mode or initial automation already completed for this news item:
+            // do not auto-switch or auto-reload again; leave full control to the user.
+            if (isPinned || autoFallbackDoneForStory) {
+                if (pendingRetry) {
+                    pendingRetry = false;
+                    if ("1.0".equals(activeFetchedApiVersion)) {
+                        useApiV1 = true;
+                    }
+                } else if (!isLocked && "1.0".equals(activeFetchedApiVersion) && !isPinned) {
+                    useApiV1 = true;
+                }
+                finishLoading();
+                updateButtonAppearanceOnMainThread();
+                return;
+            }
+
+            // First launch check on API 2.0 for this story:
+            autoFallbackDoneForStory = true;
+
             if (!isLocked) {
-                // Only clear auto-retry flag if we weren't just completing the API 1.0 fallback
                 pendingRetry = false;
                 finishLoading();
                 updateButtonAppearanceOnMainThread();
                 return;
             }
 
-            if (isPinned) {
-                finishLoading();
-                return;
-            }
-
-            if (pendingRetry) {
-                // Already switched to API 1.0 for this article — do not revert to 2.0 on secondary reload
-                pendingRetry = false;
-                finishLoading();
-                updateButtonAppearanceOnMainThread();
-                return;
-            }
-
-            // First lock/incomplete response on API 2.0 for this story -> switch to API 1.0 and reload
+            // Locked / restricted response on initial API 2.0 load -> auto-fallback to 1.0 once and reload
             pendingRetry = true;
-            setApiVersionAuto(true);
+            useApiV1 = true;
+            activeFetchedApiVersion = "1.0";
             updateButtonAppearanceOnMainThread();
             MAIN_HANDLER.post(new Runnable() {
                 @Override
@@ -111,6 +128,7 @@ public final class DainikBhaskarExtension {
                 }
             });
         } catch (Throwable t) {
+            autoFallbackDoneForStory = true;
             finishLoading();
         }
     }
@@ -181,19 +199,34 @@ public final class DainikBhaskarExtension {
         return null;
     }
 
-    public static boolean isApiV1Enabled() {
+    private static boolean isCurrentStateV1() {
+        if ("1.0".equals(activeFetchedApiVersion) && !isPinned && !useApiV1 && !autoFallbackDoneForStory) {
+            return true;
+        }
+        if ("2.0".equals(activeFetchedApiVersion) && !isPinned && useApiV1 && !autoFallbackDoneForStory) {
+            return false;
+        }
         return useApiV1;
     }
 
+    public static boolean isApiV1Enabled() {
+        return isCurrentStateV1();
+    }
+
     public static boolean toggleApiVersion() {
-        useApiV1 = !useApiV1;
+        boolean currentlyV1 = isCurrentStateV1();
+        boolean nextV1 = !currentlyV1;
+        useApiV1 = nextV1;
+        activeFetchedApiVersion = nextV1 ? "1.0" : "2.0";
         isPinned = true;
+        autoFallbackDoneForStory = true;
         pendingRetry = false;
-        return useApiV1;
+        return nextV1;
     }
 
     public static void setApiVersionAuto(boolean v1) {
         useApiV1 = v1;
+        activeFetchedApiVersion = v1 ? "1.0" : "2.0";
     }
 
     public static boolean isPinned() {
@@ -215,11 +248,21 @@ public final class DainikBhaskarExtension {
     }
 
     public static String getApiVersion() {
-        return useApiV1 ? "1.0" : "2.0";
+        return isCurrentStateV1() ? "1.0" : "2.0";
     }
 
     public static String getApiMenuTitle() {
-        return useApiV1 ? "API: 1.0 ✓" : "API: 2.0 ✓";
+        return "API: " + getShortApiVersionText() + " ✓";
+    }
+
+    public static void onApiVersionUsed(String version) {
+        if ("1.0".equals(version) || "2.0".equals(version)) {
+            activeFetchedApiVersion = version;
+            if (!isPinned && !autoFallbackDoneForStory) {
+                useApiV1 = "1.0".equals(version);
+            }
+            updateButtonAppearanceOnMainThread();
+        }
     }
 
     public static void setFragmentRef(Object fragment) {
@@ -363,7 +406,23 @@ public final class DainikBhaskarExtension {
     }
 
     private static String getShortApiVersionText() {
-        return useApiV1 ? "1.0" : "2.0";
+        return isCurrentStateV1() ? "1.0" : "2.0";
+    }
+
+    @SuppressLint("ResourceType")
+    private static Drawable resolveSyncIcon(Context ctx) {
+        try {
+            Drawable d = ctx.getResources().getDrawable(0x7f080328, ctx.getTheme());
+            if (d != null) {
+                return d;
+            }
+        } catch (Throwable ignored) {}
+        GradientDrawable fallback = new GradientDrawable();
+        fallback.setShape(GradientDrawable.OVAL);
+        fallback.setColor(Color.WHITE);
+        int size = (int) (18 * ctx.getResources().getDisplayMetrics().density);
+        fallback.setSize(size, size);
+        return fallback;
     }
 
     private static void injectApiToggleButtonDeferred(View toolbarView) {
@@ -391,7 +450,7 @@ public final class DainikBhaskarExtension {
 
             Context ctx = toolbarGroup.getContext();
             float density = ctx.getResources().getDisplayMetrics().density;
-            Drawable syncIcon = ctx.getResources().getDrawable(0x7f080328, ctx.getTheme());
+            Drawable syncIcon = resolveSyncIcon(ctx);
 
             final ImageView apiBtn = new ImageView(ctx);
             apiBtn.setTag(API_BTN_TAG);
@@ -417,11 +476,11 @@ public final class DainikBhaskarExtension {
             View.OnClickListener toggleClickListener = new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    toggleApiVersion();
+                    boolean nowV1 = toggleApiVersion();
                     updateButtonAppearanceOnMainThread();
                     Toast.makeText(
                             v.getContext(),
-                            "API: " + (useApiV1 ? "1.0" : "2.0"),
+                            "API: " + (nowV1 ? "1.0" : "2.0"),
                             Toast.LENGTH_SHORT
                     ).show();
                     triggerRefresh();
@@ -454,8 +513,9 @@ public final class DainikBhaskarExtension {
 
     private static void updateApiLabel(TextView label) {
         if (label == null) return;
-        label.setText(getShortApiVersionText());
-        label.setTextColor(useApiV1 ? Color.WHITE : 0xCCFFFFFF);
+        boolean v1 = isCurrentStateV1();
+        label.setText(v1 ? "1.0" : "2.0");
+        label.setTextColor(v1 ? COLOR_API_1_0 : COLOR_API_2_0_LABEL);
     }
 
     private static ViewGroup findViewByClassNameFragment(View root, String nameFragment) {
@@ -537,7 +597,162 @@ public final class DainikBhaskarExtension {
 
     private static void updateApiButtonTint(ImageView btn) {
         if (btn == null) return;
-        int color = useApiV1 ? Color.WHITE : 0x99FFFFFF;
+        int color = isCurrentStateV1() ? COLOR_API_1_0 : COLOR_API_2_0_ICON;
         btn.setColorFilter(color, PorterDuff.Mode.SRC_IN);
+    }
+
+    public static void forceActivePremiumState(Object emitterObj, Object emittedObj) {
+        if (emitterObj == null || emittedObj == null) return;
+        try {
+            Object branchId = getObjectField(emitterObj, "a");
+            if (!(branchId instanceof Integer) || ((Integer) branchId) != 13) {
+                return;
+            }
+            Object target = getObjectField(emitterObj, "b");
+            if (target == null || !"jub".equals(target.getClass().getName())) {
+                return;
+            }
+            Object liveDataObj = getObjectField(target, "g");
+            if (liveDataObj == null) return;
+
+            Class<?> subDataCls = Class.forName("com.dainikbhaskar.libraries.subscriptioncommons.data.repository.SubscriptionData");
+            Class<?> configEntityCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscriptionConfigEntity");
+            Class<?> userConfigCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscribedUserConfigEntity");
+            Class<?> gubCls = Class.forName("gub");
+            Class<?> dw3Cls = Class.forName("dw3");
+
+            java.util.List<String> features = new java.util.ArrayList<String>();
+            features.add("Complete Ad-Free News & E-Paper Access");
+            features.add("Full HD Video & Exclusive Stories");
+            features.add("Priority Member Benefits");
+
+            java.lang.reflect.Constructor<?> userCfgCtor = userConfigCls.getDeclaredConstructor(
+                    String.class,
+                    String.class,
+                    String.class,
+                    String.class,
+                    String.class,
+                    java.util.List.class
+            );
+            userCfgCtor.setAccessible(true);
+            Object activeUserCfg = userCfgCtor.newInstance(
+                    "Divya Bhaskar Premium",
+                    "Active Subscription",
+                    "Divya Bhaskar Premium",
+                    "Active Subscription",
+                    "Your premium benefits are active",
+                    features
+            );
+
+            Object existingSubData = null;
+            Object unwrapped = emittedObj;
+            Object innerVal = getObjectField(emittedObj, "a");
+            if (innerVal != null && subDataCls.isInstance(innerVal)) {
+                existingSubData = innerVal;
+            } else if (subDataCls.isInstance(emittedObj)) {
+                existingSubData = emittedObj;
+            }
+
+            Object subDataObj;
+            if (existingSubData != null) {
+                subDataObj = existingSubData;
+                Object existingCfg = getObjectField(subDataObj, "b");
+                if (existingCfg != null && configEntityCls.isInstance(existingCfg)) {
+                    setObjectField(existingCfg, "d", activeUserCfg);
+                } else {
+                    Object newCfg = createDefaultSubscriptionConfig(configEntityCls, activeUserCfg);
+                    setObjectField(subDataObj, "b", newCfg);
+                }
+            } else {
+                Object newCfg = createDefaultSubscriptionConfig(configEntityCls, activeUserCfg);
+                subDataObj = createSubscriptionDataWithConfig(subDataCls, newCfg);
+                if (subDataObj == null) return;
+            }
+
+            java.lang.reflect.Constructor<?> gubCtor = gubCls.getDeclaredConstructor(subDataCls);
+            gubCtor.setAccessible(true);
+            Object gubState = gubCtor.newInstance(subDataObj);
+
+            java.lang.reflect.Constructor<?> dw3Ctor = dw3Cls.getDeclaredConstructor(Object.class);
+            dw3Ctor.setAccessible(true);
+            final Object eventWrapper = dw3Ctor.newInstance(gubState);
+
+            final java.lang.reflect.Method postMethod = liveDataObj.getClass().getMethod("k", Object.class);
+            final Object liveDataTarget = liveDataObj;
+
+            MAIN_HANDLER.post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        postMethod.invoke(liveDataTarget, eventWrapper);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static Object createDefaultSubscriptionConfig(Class<?> configEntityCls, Object activeUserCfg) {
+        try {
+            for (java.lang.reflect.Constructor<?> ctor : configEntityCls.getDeclaredConstructors()) {
+                Class<?>[] params = ctor.getParameterTypes();
+                if (params.length == 4
+                        && params[3].isAssignableFrom(activeUserCfg.getClass())) {
+                    ctor.setAccessible(true);
+                    return ctor.newInstance(null, null, null, activeUserCfg);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static Object createSubscriptionDataWithConfig(Class<?> subDataCls, Object cfgObj) {
+        try {
+            for (java.lang.reflect.Constructor<?> ctor : subDataCls.getDeclaredConstructors()) {
+                Class<?>[] params = ctor.getParameterTypes();
+                Object[] args = new Object[params.length];
+                boolean setConfig = false;
+                for (int i = 0; i < params.length; i++) {
+                    Class<?> p = params[i];
+                    if (cfgObj != null && p.isAssignableFrom(cfgObj.getClass()) && !setConfig) {
+                        args[i] = cfgObj;
+                        setConfig = true;
+                    } else if (p == boolean.class) {
+                        args[i] = true;
+                    } else if (p == int.class) {
+                        args[i] = 0;
+                    } else if (p == long.class) {
+                        args[i] = 0L;
+                    } else {
+                        args[i] = null;
+                    }
+                }
+                if (setConfig) {
+                    ctor.setAccessible(true);
+                    return ctor.newInstance(args);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static void setObjectField(Object obj, String fieldName, Object value) {
+        if (obj == null) return;
+        Class<?> cls = obj.getClass();
+        while (cls != null && cls != Object.class) {
+            try {
+                Field f = cls.getDeclaredField(fieldName);
+                f.setAccessible(true);
+                f.set(obj, value);
+                return;
+            } catch (NoSuchFieldException ignored) {
+                cls = cls.getSuperclass();
+            } catch (Throwable ignored) {
+                return;
+            }
+        }
     }
 }

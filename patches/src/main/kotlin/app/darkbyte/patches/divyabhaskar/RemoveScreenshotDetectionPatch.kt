@@ -1,41 +1,12 @@
-package app.darkbyte.patches.dainikbhaskar
+package app.darkbyte.patches.divyabhaskar
 
 import app.darkbyte.patches.shared.Constants.DB_COMPATIBILITY
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-
-private object RegisterScreenCaptureCallbackFingerprint : Fingerprint(
-    definingClass = "Lzta;",
-    name = "a",
-    returnType = "V",
-    parameters = listOf("Lxl0;")
-)
-
-private object MainActivitySecureFlagFingerprint : Fingerprint(
-    definingClass = "Lwe1;",
-    name = "a",
-    returnType = "V",
-    parameters = listOf("Lea8;", "Lpa8;", "Landroid/os/Bundle;"),
-    filters = listOf(
-        opcode(Opcode.CONST_16)
-    )
-)
-
-private object WebViewSecureFlagFingerprint : Fingerprint(
-    definingClass = "Lvp0;",
-    name = "invokeSuspend",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;"),
-    filters = listOf(
-        opcode(Opcode.CONST_16)
-    )
-)
 
 private val disableScreenCaptureCallbackPatch = patch {
     execute {
@@ -76,8 +47,8 @@ private val removeWebViewFlagSecurePatch = patch {
 
 @Suppress("unused")
 val removeScreenshotDetectionPatch = patch(
-    name = "Remove Screenshot Detection & Flag Secure",
-    description = "Removes FLAG_SECURE (blank screen in ADB/screenshots) and disables screenshot detection callbacks.",
+    name = "Remove Screenshot Detection",
+    description = "Removes FLAG_SECURE (blank screen in screen mirroring) and disables screenshot detection callbacks.",
     default = true
 ) {
     compatibleWith(DB_COMPATIBILITY)

@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.1.0-dev.1",
   "patches": [
     {
-      "name": "Disable firebase tracking",
-      "description": "Disables Firebase Analytics, Crashlytics, and Bhaskar server-side tracking.",
+      "name": "Disable ads and trackers",
+      "description": "Disables Firebase Analytics and Crashlytics, Mixpanel, Comscore, Facebook SDK, Bhaskar tracking, app event telemetry, and banner/AdManager ad loading.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -13,7 +13,7 @@
           "name": "Divya Bhaskar",
           "description": null,
           "apkFileType": "APK",
-          "appIconColor": "#E31E24",
+          "appIconColor": "#FE9723",
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
@@ -30,8 +30,8 @@
       "options": []
     },
     {
-      "name": "Remove Blocker Prompts",
-      "description": "Automatically closes full-screen in-app promotional/blocker screens.",
+      "name": "Remove Screenshot Detection",
+      "description": "Removes FLAG_SECURE (blank screen in screen mirroring) and disables screenshot detection callbacks.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -40,7 +40,7 @@
           "name": "Divya Bhaskar",
           "description": null,
           "apkFileType": "APK",
-          "appIconColor": "#E31E24",
+          "appIconColor": "#FE9723",
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
@@ -57,8 +57,8 @@
       "options": []
     },
     {
-      "name": "Remove Screenshot Detection & Flag Secure",
-      "description": "Removes FLAG_SECURE (blank screen in ADB/screenshots) and disables screenshot detection callbacks.",
+      "name": "Unlock premium",
+      "description": "Unlocks e-paper access on login, unlock full news and video without login and adds manual API switching.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -67,61 +67,7 @@
           "name": "Divya Bhaskar",
           "description": null,
           "apkFileType": "APK",
-          "appIconColor": "#E31E24",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "17.2.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Spoof Premium Subscription",
-      "description": "Makes the app treat the user as an active PREMIUM subscriber, unlocks API version switching (popup menu + toolbar button left of WhatsApp icon).",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.ak.ta.divya.bhaskar.activity",
-          "name": "Divya Bhaskar",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#E31E24",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "17.2.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Unlock E-Paper",
-      "description": "Uses legacy unlocked edition parameter and bypasses e-paper subscription gates.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.ak.ta.divya.bhaskar.activity",
-          "name": "Divya Bhaskar",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#E31E24",
+          "appIconColor": "#FE9723",
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **5 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0-dev.1** (`dev`) · **3 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,10 +10,8 @@
 
 | Patch | Details |
 |---|---|
-| **Disable firebase tracking** | Disables Firebase Analytics, Crashlytics, and Bhaskar server-side tracking. |
-| **Remove Blocker Prompts** | Automatically closes full-screen in-app promotional/blocker screens. |
-| **Remove Screenshot Detection &amp; Flag Secure** | Removes FLAG_SECURE (blank screen in ADB/screenshots) and disables screenshot detection callbacks. |
-| **Spoof Premium Subscription** | Makes the app treat the user as an active PREMIUM subscriber, unlocks API version switching (popup menu + toolbar button left of WhatsApp icon). |
-| **Unlock E-Paper** | Uses legacy unlocked edition parameter and bypasses e-paper subscription gates. |
+| **Disable ads and trackers** | Disables Firebase Analytics and Crashlytics, Mixpanel, Comscore, Facebook SDK, Bhaskar tracking, app event telemetry, and banner/AdManager ad loading. |
+| **Remove Screenshot Detection** | Removes FLAG_SECURE (blank screen in screen mirroring) and disables screenshot detection callbacks. |
+| **Unlock premium** | Unlocks e-paper access on login, unlock full news and video without login and adds manual API switching. |
 
 ---

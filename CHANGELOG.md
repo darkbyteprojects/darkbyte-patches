@@ -1,3 +1,9 @@
+## [1.2.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* **Dainik Bhaskar - Unlock premium:** Fixes E-paper issue ([d207fb3](https://github.com/darkbyteprojects/darkbyte-patches/commit/d207fb39657de0b96902233d08ef99b3b53336cc))
+
 ## [1.2.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-03)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.0",
+  "version": "1.2.0-dev.1",
   "patches": [
     {
       "name": "Disable ads and trackers",
@@ -46,6 +46,33 @@
           "targets": [
             {
               "version": "17.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks e-paper access on login, unlock full news and video without login and adds manual API switching.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ak.ta.dainikbhaskar.activity",
+          "name": "Dainik Bhaskar",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FE9723",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.2.1",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

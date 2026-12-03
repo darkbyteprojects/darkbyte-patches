@@ -1,6 +1,16 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **3 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0-dev.1** (`dev`) · **4 patches** across **2 apps** · back to [README](README.md)
+
+---
+
+## Dainik Bhaskar (com.ak.ta.dainikbhaskar.activity)
+
+**Supported versions:** `17.2.1`
+
+| Patch | Details |
+|---|---|
+| **Unlock premium** | Unlocks e-paper access on login, unlock full news and video without login and adds manual API switching. |
 
 ---
 

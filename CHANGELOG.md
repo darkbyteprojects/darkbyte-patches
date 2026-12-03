@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-03)
+
+### ✨ New Features
+
+* **Dainik Bhaskar:** Added `Unlock premium` patch ([c995ec8](https://github.com/darkbyteprojects/darkbyte-patches/commit/c995ec826038eb009fb906f87dc82c4197ff5148))
+
 ## [1.1.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.1.0-dev.1...v1.1.0) (2026-12-02)
 
 ### ✨ New Features

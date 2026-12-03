@@ -65,6 +65,20 @@ private val spoofSubsDataDtoPatch = patch {
 
 private val unlockEpaperSubPatch = patch {
     execute {
+        EpaperEditionFetchNetworkFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                iput-boolean v0, p0, Lzr3;->e:Z
+            """
+        )
+        EpaperResponseHandlerFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                iput v0, p1, Lws2;->a:I
+            """
+        )
         EpaperSubsIntroFragmentFingerprint.method.addInstructions(
             0,
             """
@@ -76,14 +90,14 @@ private val unlockEpaperSubPatch = patch {
             0,
             """
                 const-string v0, "subscription_expire_open_epaper"
-                invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionIntroFragment;->i(Ljava/lang/String;)V
+                invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionExpireFragment;->i(Ljava/lang/String;)V
             """
         )
         EpaperDetailSubsIntroFragmentFingerprint.method.addInstructions(
             0,
             """
                 const-string v0, "subscription_expire_open_epaper"
-                invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionIntroFragment;->i(Ljava/lang/String;)V
+                invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperDetailSubscriptionIntroFragment;->i(Ljava/lang/String;)V
             """
         )
     }
@@ -95,6 +109,25 @@ private val removeBlockerPromptsSubPatch = patch {
             0,
             """
                invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+            """
+        )
+    }
+}
+
+private val bypassNewsDetailLockPatch = patch {
+    execute {
+        NewsDetailDtoGetPromptFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return-object v0
+            """
+        )
+        NewsDetailDtoGetArticleLockTypeFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return-object v0
             """
         )
     }
@@ -206,6 +239,7 @@ val unlockPremiumPatch = patch(
     dependsOn(spoofSubsDataDtoPatch)
     dependsOn(unlockEpaperSubPatch)
     dependsOn(removeBlockerPromptsSubPatch)
+    dependsOn(bypassNewsDetailLockPatch)
     dependsOn(newsDetailApiVersionPatch)
     dependsOn(injectApiToolbarButtonPatch)
     dependsOn(forceActivePremiumStatusUiPatch)

@@ -133,6 +133,20 @@ internal object EpaperDetailSubsIntroFragmentFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
 )
 
+internal object EpaperEditionFetchNetworkFingerprint : Fingerprint(
+    definingClass = "Lzr3;",
+    name = "fetchFromNetwork",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Lna2;")
+)
+
+internal object EpaperResponseHandlerFingerprint : Fingerprint(
+    definingClass = "Ljs3;",
+    name = "g",
+    returnType = "V",
+    parameters = listOf("Lws2;", "Z")
+)
+
 // ─── Fingerprints: Blocker Prompts & News Detail API ──────────────────────────
 
 internal object BlockerScreenActivityFingerprint : Fingerprint(
@@ -146,6 +160,7 @@ internal object NewsDetailDtoSerializationConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/data/datasource/remote/NewsDetailDTO;",
     name = "<init>",
     parameters = listOf(
+        "I",
         "J",
         "Ljava/lang/String;",
         "Ljava/lang/String;",
@@ -167,9 +182,24 @@ internal object NewsDetailDtoSerializationConstructorFingerprint : Fingerprint(
         "Lkotlinx/serialization/json/c;",
         "Lkotlinx/serialization/json/c;",
         "Ljava/lang/String;",
-        "Lkotlinx/serialization/json/c;"
+        "Lkotlinx/serialization/json/c;",
+        "Lb3b;"
     ),
     returnType = "V"
+)
+
+internal object NewsDetailDtoGetPromptFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/data/datasource/remote/NewsDetailDTO;",
+    name = "getPrompt",
+    returnType = "Lkotlinx/serialization/json/c;",
+    parameters = emptyList()
+)
+
+internal object NewsDetailDtoGetArticleLockTypeFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/data/datasource/remote/NewsDetailDTO;",
+    name = "getArticleLockType",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList()
 )
 
 internal object NewsDetailRemoteGetNewsDetailFingerprint : Fingerprint(

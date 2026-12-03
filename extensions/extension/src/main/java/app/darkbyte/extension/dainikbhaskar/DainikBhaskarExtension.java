@@ -412,7 +412,7 @@ public final class DainikBhaskarExtension {
     @SuppressLint("ResourceType")
     private static Drawable resolveSyncIcon(Context ctx) {
         try {
-            Drawable d = ctx.getResources().getDrawable(0x7f080328, ctx.getTheme());
+            Drawable d = ctx.getResources().getDrawable(0x7f080327, ctx.getTheme());
             if (d != null) {
                 return d;
             }

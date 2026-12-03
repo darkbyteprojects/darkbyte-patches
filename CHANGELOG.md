@@ -1,3 +1,9 @@
+## [1.2.0-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-03)
+
+### ✨ New Features
+
+* **Dainik Bhaskar:** Add `Disable ads and trackers` patch ([f655d43](https://github.com/darkbyteprojects/darkbyte-patches/commit/f655d435401bd8d15de43167c7549f9a4e0c159b))
+
 ## [1.2.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-03)
 
 ### ✨ New Features

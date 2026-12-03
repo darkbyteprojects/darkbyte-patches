@@ -54,6 +54,13 @@ internal object MixpanelFlushFingerprint : Fingerprint(
     parameters = emptyList()
 )
 
+internal object OxeQueueTaskFingerprint : Fingerprint(
+    definingClass = "Loxe;",
+    name = "c",
+    returnType = "V",
+    parameters = listOf("Lexe;")
+)
+
 internal object RegisterScreenCaptureCallbackFingerprint : Fingerprint(
     definingClass = "Lcua;",
     name = "a",

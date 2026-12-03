@@ -61,24 +61,17 @@ internal object RegisterScreenCaptureCallbackFingerprint : Fingerprint(
     parameters = listOf("Lxl0;")
 )
 
-internal object MainActivitySecureFlagFingerprint : Fingerprint(
-    definingClass = "Lcom/dainikbhaskar/ui/MainActivity;",
-    name = "onCreate",
-    returnType = "V",
-    parameters = listOf("Landroid/os/Bundle;"),
-    filters = listOf(
-        opcode(Opcode.CONST_16)
-    )
-)
-
 internal object WebViewSecureFlagFingerprint : Fingerprint(
     definingClass = "Lvp0;",
     name = "invokeSuspend",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;"),
-    filters = listOf(
-        opcode(Opcode.CONST_16)
-    )
+    parameters = listOf("Ljava/lang/Object;")
+)
+
+internal object EpaperDestinationSecureFlagFingerprint : Fingerprint(
+    definingClass = "Lcf1;",
+    name = "a",
+    returnType = "V"
 )
 
 // ─── Fingerprints: Subscription & E-Paper ─────────────────────────────────────

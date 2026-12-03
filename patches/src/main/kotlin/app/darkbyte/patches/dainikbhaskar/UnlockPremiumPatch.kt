@@ -211,11 +211,24 @@ private val newsDetailAutoRetryPatch = patch {
 
 private val forceActivePremiumStatusUiPatch = patch {
     execute {
-        val method = SubscriptionStatusEmitFingerprint.method
-         method.addInstructions(
+        SubscriptionStatusOnViewCreatedFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range {p0 .. p1}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)V
+                invoke-static {p0}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->onSubscriptionFragmentReady(Ljava/lang/Object;)V
+            """
+        )
+
+        val method = SubscriptionStatusEmitFingerprint.method
+        method.addInstructions(
+            0,
+            """
+                invoke-static/range {p0 .. p1}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)Z
+                move-result v0
+                if-eqz v0, :cond_allow_emit
+                sget-object v0, Lftc;->a:Lftc;
+                return-object v0
+                :cond_allow_emit
+                nop
             """
         )
     }

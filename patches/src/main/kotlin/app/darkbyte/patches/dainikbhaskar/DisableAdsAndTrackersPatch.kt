@@ -71,7 +71,7 @@ private val disableThirdPartyAndAppTrackersPatch = patch {
 @Suppress("unused")
 val disableFirebaseTrackingPatch = patch(
     name = "Disable ads and trackers",
-    description = "Disables Firebase Analytics and Crashlytics, Mixpanel, Comscore, Facebook SDK, Bhaskar tracking, app event telemetry, and banner/AdManager ad loading.",
+    description = "Disables Firebase Analytics, Mixpanel, Comscore, Facebook SDK, Bhaskar analytics tracking, and non-DB API telemetry.",
     default = true
 ) {
     compatibleWith(DAINIKBHASKAR_COMPATIBILITY)

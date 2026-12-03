@@ -44,6 +44,7 @@ public final class DainikBhaskarExtension {
     private static volatile String activeFetchedApiVersion = null;
     private static volatile WeakReference<Object> fragmentRef = null;
     private static volatile WeakReference<Object> viewModelRef = null;
+    private static volatile WeakReference<Object> subscriptionViewModelRef = null;
     private static volatile WeakReference<ImageView> apiButtonRef = null;
     private static volatile Method refreshMethod = null;
 
@@ -277,6 +278,20 @@ public final class DainikBhaskarExtension {
     public static void onToolbarReady(Object fragment, Object toolbarObj) {
         setFragmentRef(fragment);
         injectApiToggleButton(toolbarObj);
+    }
+
+    public static void onSubscriptionFragmentReady(Object fragment) {
+        if (fragment == null) return;
+        try {
+            Method getVm = fragment.getClass().getMethod("j");
+            getVm.setAccessible(true);
+            final Object vm = getVm.invoke(fragment);
+            if (vm != null && "nub".equals(vm.getClass().getName())) {
+                subscriptionViewModelRef = new WeakReference<>(vm);
+                pushActiveSubscriptionToViewModel(vm, null);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void prewarmViewModel(Object fragment) {
@@ -601,25 +616,39 @@ public final class DainikBhaskarExtension {
         btn.setColorFilter(color, PorterDuff.Mode.SRC_IN);
     }
 
-    public static void forceActivePremiumState(Object emitterObj, Object emittedObj) {
-        if (emitterObj == null || emittedObj == null) return;
+    public static boolean forceActivePremiumState(Object emitterObj, Object emittedObj) {
+        if (emitterObj == null) return false;
         try {
             Object branchId = getObjectField(emitterObj, "a");
             if (!(branchId instanceof Integer) || ((Integer) branchId) != 13) {
-                return;
+                return false;
             }
             Object target = getObjectField(emitterObj, "b");
-            if (target == null || !"jub".equals(target.getClass().getName())) {
-                return;
+            if (target == null || !"nub".equals(target.getClass().getName())) {
+                target = subscriptionViewModelRef != null ? subscriptionViewModelRef.get() : null;
             }
+            if (target == null || !"nub".equals(target.getClass().getName())) {
+                return false;
+            }
+            subscriptionViewModelRef = new WeakReference<>(target);
+            pushActiveSubscriptionToViewModel(target, emittedObj);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static void pushActiveSubscriptionToViewModel(Object target, Object emittedObj) {
+        try {
+            if (target == null || !"nub".equals(target.getClass().getName())) return;
             Object liveDataObj = getObjectField(target, "g");
             if (liveDataObj == null) return;
 
             Class<?> subDataCls = Class.forName("com.dainikbhaskar.libraries.subscriptioncommons.data.repository.SubscriptionData");
             Class<?> configEntityCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscriptionConfigEntity");
             Class<?> userConfigCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscribedUserConfigEntity");
-            Class<?> gubCls = Class.forName("gub");
-            Class<?> dw3Cls = Class.forName("dw3");
+            Class<?> kubCls = Class.forName("kub");
+            Class<?> hw3Cls = Class.forName("hw3");
 
             java.util.List<String> features = new java.util.ArrayList<String>();
             features.add("Complete Ad-Free News & E-Paper Access");
@@ -636,21 +665,22 @@ public final class DainikBhaskarExtension {
             );
             userCfgCtor.setAccessible(true);
             Object activeUserCfg = userCfgCtor.newInstance(
-                    "Divya Bhaskar Premium",
+                    "Dainik Bhaskar Premium",
                     "Active Subscription",
-                    "Divya Bhaskar Premium",
+                    "Dainik Bhaskar Premium",
                     "Active Subscription",
                     "Your premium benefits are active",
                     features
             );
 
             Object existingSubData = null;
-            Object unwrapped = emittedObj;
-            Object innerVal = getObjectField(emittedObj, "a");
-            if (innerVal != null && subDataCls.isInstance(innerVal)) {
-                existingSubData = innerVal;
-            } else if (subDataCls.isInstance(emittedObj)) {
-                existingSubData = emittedObj;
+            if (emittedObj != null) {
+                Object innerVal = getObjectField(emittedObj, "a");
+                if (innerVal != null && subDataCls.isInstance(innerVal)) {
+                    existingSubData = innerVal;
+                } else if (subDataCls.isInstance(emittedObj)) {
+                    existingSubData = emittedObj;
+                }
             }
 
             Object subDataObj;
@@ -661,7 +691,9 @@ public final class DainikBhaskarExtension {
                     setObjectField(existingCfg, "d", activeUserCfg);
                 } else {
                     Object newCfg = createDefaultSubscriptionConfig(configEntityCls, activeUserCfg);
-                    setObjectField(subDataObj, "b", newCfg);
+                    if (newCfg != null) {
+                        setObjectField(subDataObj, "b", newCfg);
+                    }
                 }
             } else {
                 Object newCfg = createDefaultSubscriptionConfig(configEntityCls, activeUserCfg);
@@ -669,13 +701,13 @@ public final class DainikBhaskarExtension {
                 if (subDataObj == null) return;
             }
 
-            java.lang.reflect.Constructor<?> gubCtor = gubCls.getDeclaredConstructor(subDataCls);
-            gubCtor.setAccessible(true);
-            Object gubState = gubCtor.newInstance(subDataObj);
+            java.lang.reflect.Constructor<?> kubCtor = kubCls.getDeclaredConstructor(subDataCls);
+            kubCtor.setAccessible(true);
+            Object kubState = kubCtor.newInstance(subDataObj);
 
-            java.lang.reflect.Constructor<?> dw3Ctor = dw3Cls.getDeclaredConstructor(Object.class);
-            dw3Ctor.setAccessible(true);
-            final Object eventWrapper = dw3Ctor.newInstance(gubState);
+            java.lang.reflect.Constructor<?> hw3Ctor = hw3Cls.getDeclaredConstructor(Object.class);
+            hw3Ctor.setAccessible(true);
+            final Object eventWrapper = hw3Ctor.newInstance(kubState);
 
             final Method postMethod = liveDataObj.getClass().getMethod("k", Object.class);
             final Object liveDataTarget = liveDataObj;
@@ -697,10 +729,28 @@ public final class DainikBhaskarExtension {
         try {
             for (java.lang.reflect.Constructor<?> ctor : configEntityCls.getDeclaredConstructors()) {
                 Class<?>[] params = ctor.getParameterTypes();
-                if (params.length == 4
-                        && params[3].isAssignableFrom(activeUserCfg.getClass())) {
+                Object[] args = new Object[params.length];
+                boolean setUserCfg = false;
+                for (int i = 0; i < params.length; i++) {
+                    Class<?> p = params[i];
+                    if (i == 0 && p == int.class) {
+                        args[i] = 0x1f;
+                    } else if (activeUserCfg != null && p.isAssignableFrom(activeUserCfg.getClass()) && !setUserCfg) {
+                        args[i] = activeUserCfg;
+                        setUserCfg = true;
+                    } else if (p == boolean.class) {
+                        args[i] = false;
+                    } else if (p == int.class) {
+                        args[i] = 0;
+                    } else if (p == long.class) {
+                        args[i] = 0L;
+                    } else {
+                        args[i] = null;
+                    }
+                }
+                if (setUserCfg) {
                     ctor.setAccessible(true);
-                    return ctor.newInstance(null, null, null, activeUserCfg);
+                    return ctor.newInstance(args);
                 }
             }
         } catch (Throwable ignored) {
@@ -716,7 +766,9 @@ public final class DainikBhaskarExtension {
                 boolean setConfig = false;
                 for (int i = 0; i < params.length; i++) {
                     Class<?> p = params[i];
-                    if (cfgObj != null && p.isAssignableFrom(cfgObj.getClass()) && !setConfig) {
+                    if (i == 0 && p == int.class) {
+                        args[i] = 0x3;
+                    } else if (cfgObj != null && p.isAssignableFrom(cfgObj.getClass()) && !setConfig) {
                         args[i] = cfgObj;
                         setConfig = true;
                     } else if (p == boolean.class) {
@@ -737,6 +789,18 @@ public final class DainikBhaskarExtension {
         } catch (Throwable ignored) {
         }
         return null;
+    }
+
+    private static Class<?> resolveClass(String primaryName, String fallbackName) {
+        try {
+            return Class.forName(primaryName);
+        } catch (ClassNotFoundException ignored) {
+            try {
+                return Class.forName(fallbackName);
+            } catch (ClassNotFoundException ignoredFallback) {
+                return null;
+            }
+        }
     }
 
     private static void setObjectField(Object obj, String fieldName, Object value) {

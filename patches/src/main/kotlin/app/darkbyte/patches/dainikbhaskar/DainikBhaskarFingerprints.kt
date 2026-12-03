@@ -257,8 +257,15 @@ internal object VideoViewHolderShowSubscriptionFingerprint : Fingerprint(
     parameters = listOf("Lrdd;", "Ljava/lang/String;", "Ljava/lang/String;")
 )
 
+internal object SubscriptionStatusOnViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/features/subscription/ui/SubscriptionStatusFragment;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
+)
+
 internal object SubscriptionStatusEmitFingerprint : Fingerprint(
-    definingClass = "La9b;",
+    definingClass = "Lrz8;",
     name = "emit",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;", "Lna2;")

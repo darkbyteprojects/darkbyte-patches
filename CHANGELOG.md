@@ -1,3 +1,9 @@
+## [1.2.0-dev.5](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.4...v1.2.0-dev.5) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* **Dainik Bhaskar - Unlock premium:** Spoof to display Active subscription page ([2ffcc7d](https://github.com/darkbyteprojects/darkbyte-patches/commit/2ffcc7df88e2a1e7904f0a3fd8d761d21b12bfb6))
+
 ## [1.2.0-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-03)
 
 ### ✨ New Features

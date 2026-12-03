@@ -1,3 +1,9 @@
+## [1.2.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-03)
+
+### ✨ New Features
+
+* **Dainik Bhaskar:** Add `Remove Screenshot Detection` patch ([1baa9e8](https://github.com/darkbyteprojects/darkbyte-patches/commit/1baa9e8a33d50a7bd4b4ee066cd40c01b0fc1ca0))
+
 ## [1.2.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-03)
 
 ### 🐛 Bug Fixes

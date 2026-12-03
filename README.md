@@ -17,11 +17,11 @@ Click the button below, or manually add this repo URL to Morphe Manager: `https:
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.2.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.2.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**5 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.0-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.2.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**6 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar-comaktadainikbhaskaractivity) | 2 | `17.2.1` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
+| 1 | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar-comaktadainikbhaskaractivity) | 3 | `17.2.1` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
 | 2 | [**Divya Bhaskar**](PATCHES.md#divya-bhaskar-comaktadivyabhaskaractivity) | 3 | `17.2.0` | [`com.ak.ta.divya.bhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.divya.bhaskar.activity) |
 <!-- PATCHES_END -->
 

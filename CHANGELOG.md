@@ -1,3 +1,9 @@
+## [1.2.0-dev.6](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.5...v1.2.0-dev.6) (2026-12-04)
+
+### ✨ New Features
+
+* **Divya Bhaskar:** Added `Restore notifications` patch ([7752a45](https://github.com/darkbyteprojects/darkbyte-patches/commit/7752a452f242fd75c18a4148cee0bbc2d42cfd49))
+
 ## [1.2.0-dev.5](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0-dev.4...v1.2.0-dev.5) (2026-12-03)
 
 ### 🐛 Bug Fixes

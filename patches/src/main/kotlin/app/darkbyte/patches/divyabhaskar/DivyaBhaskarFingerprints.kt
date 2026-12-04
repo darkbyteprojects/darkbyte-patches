@@ -4,6 +4,22 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
 
+internal object FirebaseInstallationCertFingerprint : Fingerprint(
+    definingClass = "Lgi4;",
+    name = "c",
+    returnType = "Ljava/net/HttpURLConnection;",
+    parameters = listOf("Ljava/net/URL;", "Ljava/lang/String;"),
+    strings = listOf("X-Android-Cert")
+)
+
+internal object DbMessagingServiceBuildNotificationInfoFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/notification/service/DBMessagingService;",
+    name = "c",
+    returnType = "Lcom/dainikbhaskar/notification/model/NotificationInfo;",
+    parameters = listOf("Landroid/os/Bundle;"),
+    strings = listOf("clevertap")
+)
+
 internal object CrashlyticsFe2AsyncInitFingerprint : Fingerprint(
     definingClass = "Lfe2;",
     name = "a",

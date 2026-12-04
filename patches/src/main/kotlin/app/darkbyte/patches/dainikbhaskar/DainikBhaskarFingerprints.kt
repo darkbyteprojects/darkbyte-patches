@@ -1,22 +1,9 @@
-package app.darkbyte.patches.divyabhaskar
+package app.darkbyte.patches.dainikbhaskar
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
 
-internal object CrashlyticsFe2AsyncInitFingerprint : Fingerprint(
-    definingClass = "Lfe2;",
-    name = "a",
-    returnType = "V",
-    parameters = listOf("Lyoe;")
-)
-
-internal object CrashlyticsFe2SyncInitFingerprint : Fingerprint(
-    definingClass = "Lfe2;",
-    name = "b",
-    returnType = "V",
-    parameters = listOf("Lyoe;")
-)
 
 internal object BhaskarAnalyticsTrackFingerprint : Fingerprint(
     definingClass = "Lzr0;",
@@ -34,23 +21,9 @@ internal object BhaskarAnalyticsIdentifyFingerprint : Fingerprint(
 
 internal object NonDbTrackingFetchFingerprint : Fingerprint(
     definingClass = "Ltj8;",
-    name = "fetchFromNetwork",
+    name = "p",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Lha2;")
-)
-
-internal object FirebaseLogEventTaskFingerprint : Fingerprint(
-    definingClass = "Laxe;",
-    name = "a",
-    returnType = "V",
-    parameters = emptyList()
-)
-
-internal object FirebaseUserIdTaskFingerprint : Fingerprint(
-    definingClass = "Lbwe;",
-    name = "a",
-    returnType = "V",
-    parameters = emptyList()
+    parameters = listOf("Lna2;")
 )
 
 internal object FacebookSdkFullyInitializeFingerprint : Fingerprint(
@@ -75,50 +48,37 @@ internal object ComscoreAnalyticsStartFingerprint : Fingerprint(
 )
 
 internal object MixpanelFlushFingerprint : Fingerprint(
-    definingClass = "Lyz7;",
+    definingClass = "Lpc4;",
     name = "c",
     returnType = "V",
     parameters = emptyList()
 )
 
-internal object AppEventTrackerFingerprint : Fingerprint(
-    definingClass = "Lhlb;",
-    name = "a",
+internal object OxeQueueTaskFingerprint : Fingerprint(
+    definingClass = "Loxe;",
+    name = "c",
     returnType = "V",
-    parameters = listOf(
-        "Lhlb;",
-        "Ljava/lang/String;",
-        "Ljava/lang/Long;",
-        "Ljava/util/Map;",
-        "I"
-    )
+    parameters = listOf("Lexe;")
 )
 
 internal object RegisterScreenCaptureCallbackFingerprint : Fingerprint(
-    definingClass = "Lzta;",
+    definingClass = "Lcua;",
     name = "a",
     returnType = "V",
     parameters = listOf("Lxl0;")
-)
-
-internal object MainActivitySecureFlagFingerprint : Fingerprint(
-    definingClass = "Lwe1;",
-    name = "a",
-    returnType = "V",
-    parameters = listOf("Lea8;", "Lpa8;", "Landroid/os/Bundle;"),
-    filters = listOf(
-        opcode(Opcode.CONST_16)
-    )
 )
 
 internal object WebViewSecureFlagFingerprint : Fingerprint(
     definingClass = "Lvp0;",
     name = "invokeSuspend",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;"),
-    filters = listOf(
-        opcode(Opcode.CONST_16)
-    )
+    parameters = listOf("Ljava/lang/Object;")
+)
+
+internal object EpaperDestinationSecureFlagFingerprint : Fingerprint(
+    definingClass = "Lcf1;",
+    name = "a",
+    returnType = "V"
 )
 
 // ─── Fingerprints: Subscription & E-Paper ─────────────────────────────────────
@@ -152,31 +112,6 @@ internal object SubsDataDTOConstructorFingerprint : Fingerprint(
     returnType = "V"
 )
 
-internal object EpaperNudgeFilterFingerprint : Fingerprint(
-    definingClass = "Lv45;",
-    name = "a",
-    returnType = "Lss2;",
-    parameters = listOf(
-        "Lv45;",
-        "Lss2;",
-        "Lcom/dainikbhaskar/libraries/appcoredatabase/subscriptioncommons/NudgeEntity;"
-    )
-)
-
-internal object EpaperEditionFetchNetworkFingerprint : Fingerprint(
-    definingClass = "Lur3;",
-    name = "fetchFromNetwork",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Lha2;")
-)
-
-internal object EpaperResponseHandlerFingerprint : Fingerprint(
-    definingClass = "Les3;",
-    name = "g",
-    returnType = "V",
-    parameters = listOf("Lrs2;", "Z")
-)
-
 internal object EpaperSubsIntroFragmentFingerprint : Fingerprint(
     definingClass = "Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionIntroFragment;",
     name = "onViewCreated",
@@ -196,6 +131,20 @@ internal object EpaperDetailSubsIntroFragmentFingerprint : Fingerprint(
     name = "onViewCreated",
     returnType = "V",
     parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
+)
+
+internal object EpaperEditionFetchNetworkFingerprint : Fingerprint(
+    definingClass = "Lzr3;",
+    name = "fetchFromNetwork",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Lna2;")
+)
+
+internal object EpaperResponseHandlerFingerprint : Fingerprint(
+    definingClass = "Ljs3;",
+    name = "g",
+    returnType = "V",
+    parameters = listOf("Lws2;", "Z")
 )
 
 // ─── Fingerprints: Blocker Prompts & News Detail API ──────────────────────────
@@ -234,7 +183,7 @@ internal object NewsDetailDtoSerializationConstructorFingerprint : Fingerprint(
         "Lkotlinx/serialization/json/c;",
         "Ljava/lang/String;",
         "Lkotlinx/serialization/json/c;",
-        "Lz2b;"
+        "Lb3b;"
     ),
     returnType = "V"
 )
@@ -256,14 +205,14 @@ internal object NewsDetailDtoGetArticleLockTypeFingerprint : Fingerprint(
 internal object NewsDetailRemoteGetNewsDetailFingerprint : Fingerprint(
     definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/data/datasource/remote/NewsDetailRemoteDataSource;",
     name = "getNewsDetail",
-    parameters = listOf("J", "Ljava/lang/String;", "Lha2;"),
+    parameters = listOf("J", "Ljava/lang/String;", "Lna2;"),
     returnType = "Ljava/lang/Object;"
 )
 
 internal object GetNewsDetailFetchFromNetworkFingerprint : Fingerprint(
     definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/data/repository/NewsDetailRepository\$getNewsDetail\$1;",
     name = "fetchFromNetwork",
-    parameters = listOf("Lha2;"),
+    parameters = listOf("Lna2;"),
     returnType = "Ljava/lang/Object;"
 )
 
@@ -272,7 +221,7 @@ internal object NewsDetailSetupToolbarFingerprint : Fingerprint(
     name = "setupToolbar",
     parameters = listOf(
         "Lcom/google/android/material/appbar/MaterialToolbar;",
-        "Lqta;"
+        "Ltta;"
     ),
     returnType = "V"
 )
@@ -302,15 +251,22 @@ internal object MediaPreviewSubscriptionNudgeOnCreateFingerprint : Fingerprint(
 )
 
 internal object VideoViewHolderShowSubscriptionFingerprint : Fingerprint(
-    definingClass = "Lxfd;",
+    definingClass = "Lzfd;",
     name = "q",
     returnType = "V",
-    parameters = listOf("Lqdd;", "Ljava/lang/String;", "Ljava/lang/String;")
+    parameters = listOf("Lrdd;", "Ljava/lang/String;", "Ljava/lang/String;")
+)
+
+internal object SubscriptionStatusOnViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/features/subscription/ui/SubscriptionStatusFragment;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
 )
 
 internal object SubscriptionStatusEmitFingerprint : Fingerprint(
-    definingClass = "Lnz8;",
+    definingClass = "Lrz8;",
     name = "emit",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;", "Lha2;")
+    parameters = listOf("Ljava/lang/Object;", "Lna2;")
 )

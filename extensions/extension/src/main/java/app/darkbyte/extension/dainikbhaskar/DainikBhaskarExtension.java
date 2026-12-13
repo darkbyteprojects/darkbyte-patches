@@ -298,6 +298,27 @@ public final class DainikBhaskarExtension {
         return false;
     }
 
+    public static void handleLoginScreenCreated(Object loginDeepLinkData, final Object skipButtonObj) {
+        if (shouldAllowLogin(loginDeepLinkData)) {
+            return;
+        }
+        if (!(skipButtonObj instanceof View)) {
+            return;
+        }
+        final View skipBtn = (View) skipButtonObj;
+        skipBtn.setVisibility(View.VISIBLE);
+        skipBtn.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    skipBtn.setVisibility(View.VISIBLE);
+                    skipBtn.performClick();
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+    }
+
     public static void onSubscriptionFragmentReady(Object fragment) {
         if (fragment == null) return;
         try {

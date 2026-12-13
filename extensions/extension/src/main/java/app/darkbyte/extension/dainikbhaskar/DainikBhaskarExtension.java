@@ -280,6 +280,31 @@ public final class DainikBhaskarExtension {
         injectApiToggleButton(toolbarObj);
     }
 
+    private static volatile String sCurrentLoginSource = null;
+
+    public static void setCurrentLoginSource(Object flowDeepLinkData) {
+        if (flowDeepLinkData == null) {
+            sCurrentLoginSource = null;
+            return;
+        }
+        sCurrentLoginSource = getStringField(flowDeepLinkData, "a");
+    }
+
+    public static boolean isCurrentLoginSourceAllowed() {
+        String source = sCurrentLoginSource;
+        if (source == null) {
+            return false;
+        }
+        String lower = source.trim().toLowerCase();
+        if ("profile section".equals(lower)) {
+            return true;
+        }
+        if (lower.contains("e-paper") || lower.contains("epaper")) {
+            return true;
+        }
+        return false;
+    }
+
     public static boolean shouldAllowLogin(Object loginDeepLinkData) {
         if (loginDeepLinkData == null) {
             return false;

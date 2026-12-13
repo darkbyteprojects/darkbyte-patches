@@ -278,9 +278,16 @@ internal object SubscriptionStatusEmitFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/Object;", "Lu82;")
 )
 
-internal object LoginFragmentOnViewCreatedFingerprint : Fingerprint(
-    definingClass = "Lcom/dainikbhaskar/features/login/ui/mobile/LoginFragment;",
-    name = "onViewCreated",
+internal object LoginFlowControllerOnCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/loginprofilepreferences/ui/LoginFlowControllerFragment;",
+    name = "onCreate",
     returnType = "V",
-    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
+    parameters = listOf("Landroid/os/Bundle;")
+)
+
+internal object LoginFlowControllerCoroutineFingerprint : Fingerprint(
+    definingClass = "Lf37;",
+    name = "invokeSuspend",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;")
 )

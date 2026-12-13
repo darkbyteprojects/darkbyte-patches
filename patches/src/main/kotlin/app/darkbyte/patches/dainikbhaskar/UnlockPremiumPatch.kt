@@ -235,23 +235,42 @@ private val forceActivePremiumStatusUiPatch = patch {
 
 private val restrictLoginToEpaperAndProfilePatch = patch {
     execute {
-        val method = LoginFragmentOnViewCreatedFingerprint.method
-        val insns = method.implementation!!.instructions
-        val returnIndex = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
-        if (returnIndex >= 0) {
-            method.addInstructions(
-                returnIndex,
+        // 1. Capture current LoginFlowControllerDeepLinkData in LoginFlowControllerFragment.onCreate
+        val onCreateMethod = LoginFlowControllerOnCreateFingerprint.method
+        val onCreateInsns = onCreateMethod.implementation!!.instructions
+        val returnIdx = onCreateInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+        if (returnIdx >= 0) {
+            onCreateMethod.addInstructions(
+                returnIdx,
                 """
-                    invoke-virtual {p0}, Lcom/dainikbhaskar/features/login/ui/mobile/LoginFragment;->j()Lcom/dainikbhaskar/libraries/actions/data/LoginDeepLinkData;
-                    move-result-object v0
-                    iget-object v1, p0, Lcom/dainikbhaskar/features/login/ui/mobile/LoginFragment;->e:Lbt4;
-                    if-eqz v1, :cond_skip_login_hook
-                    iget-object v1, v1, Lbt4;->l:Ljava/lang/Object;
-                    invoke-static {v0, v1}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->handleLoginScreenCreated(Ljava/lang/Object;Ljava/lang/Object;)V
-                    :cond_skip_login_hook
-                    nop
+                    iget-object v0, p0, Lcom/dainikbhaskar/loginprofilepreferences/ui/LoginFlowControllerFragment;->c:Lcom/dainikbhaskar/libraries/actions/data/LoginFlowControllerDeepLinkData;
+                    invoke-static {v0}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->setCurrentLoginSource(Ljava/lang/Object;)V
                 """
             )
+        }
+
+        // 2. In f37.invokeSuspend, before emitting Lm37.a (show login), complete flow via Lg37.a(Z) unless allowed
+        val f37Method = LoginFlowControllerCoroutineFingerprint.method
+        val f37Insns = f37Method.implementation!!.instructions
+        for (i in f37Insns.indices.reversed()) {
+            val insn = f37Insns[i]
+            if (insn.opcode == Opcode.SGET_OBJECT && insn is ReferenceInstruction) {
+                if (insn.reference.toString().contains("Lm37;")) {
+                    f37Method.addInstructions(
+                        i,
+                        """
+                            invoke-static {}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->isCurrentLoginSourceAllowed()Z
+                            move-result v0
+                            if-nez v0, :cond_allow_lm37
+                            const/4 v0, 0x0
+                            invoke-virtual {v2, v0}, Lg37;->a(Z)V
+                            goto :goto_11
+                            :cond_allow_lm37
+                            nop
+                        """
+                    )
+                }
+            }
         }
     }
 }

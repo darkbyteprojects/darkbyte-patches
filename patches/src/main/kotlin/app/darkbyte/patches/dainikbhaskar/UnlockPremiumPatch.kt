@@ -65,19 +65,17 @@ private val spoofSubsDataDtoPatch = patch {
 
 private val unlockEpaperSubPatch = patch {
     execute {
-        EpaperEditionFetchNetworkFingerprint.method.addInstructions(
+        EpaperEditionFetchConstructorFingerprint.method.addInstructions(
             0,
             """
-                const/4 v0, 0x0
-                iput-boolean v0, p0, Lnr3;->e:Z
+                const/4 p4, 0x0
             """
         )
-        EpaperResponseHandlerFingerprint.method.addInstructions(
+        EpaperResponseModelConstructorFingerprint.method.addInstructions(
             0,
             """
-                const/4 v0, 0x0
-                iput v0, p1, Lzq2;->a:I
-                iput-boolean v0, p1, Lzq2;->d:Z
+                const/4 p1, 0x0
+                const/4 p4, 0x0
             """
         )
         EpaperSubsIntroFragmentFingerprint.method.addInstructions(

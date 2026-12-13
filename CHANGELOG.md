@@ -1,3 +1,9 @@
+## [1.3.1-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1-dev.3...v1.3.1-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **Dainik Bhaskar:** fixes login popup ([9055acd](https://github.com/darkbyteprojects/darkbyte-patches/commit/9055acd45c4896dc2202a42841306994e0c2d3ed))
+
 ## [1.3.1-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1-dev.2...v1.3.1-dev.3) (2026-12-13)
 
 ### 🐛 Bug Fixes

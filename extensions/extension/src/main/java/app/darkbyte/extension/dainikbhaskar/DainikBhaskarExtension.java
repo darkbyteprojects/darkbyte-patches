@@ -280,6 +280,24 @@ public final class DainikBhaskarExtension {
         injectApiToggleButton(toolbarObj);
     }
 
+    public static boolean shouldAllowLogin(Object loginDeepLinkData) {
+        if (loginDeepLinkData == null) {
+            return false;
+        }
+        String source = getStringField(loginDeepLinkData, "a");
+        if (source == null) {
+            return false;
+        }
+        String lower = source.trim().toLowerCase();
+        if ("profile section".equals(lower)) {
+            return true;
+        }
+        if (lower.contains("e-paper") || lower.contains("epaper")) {
+            return true;
+        }
+        return false;
+    }
+
     public static void onSubscriptionFragmentReady(Object fragment) {
         if (fragment == null) return;
         try {

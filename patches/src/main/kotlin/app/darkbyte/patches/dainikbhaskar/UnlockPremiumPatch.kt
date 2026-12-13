@@ -233,6 +233,36 @@ private val forceActivePremiumStatusUiPatch = patch {
     }
 }
 
+private val restrictLoginToEpaperAndProfilePatch = patch {
+    execute {
+        val method = LoginFragmentOnViewCreatedFingerprint.method
+        val insns = method.implementation!!.instructions
+        val returnIndex = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+        if (returnIndex >= 0) {
+            method.addInstructions(
+                returnIndex,
+                """
+                    invoke-virtual {p0}, Lcom/dainikbhaskar/features/login/ui/mobile/LoginFragment;->j()Lcom/dainikbhaskar/libraries/actions/data/LoginDeepLinkData;
+                    move-result-object v0
+                    invoke-static {v0}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->shouldAllowLogin(Ljava/lang/Object;)Z
+                    move-result v0
+                    if-nez v0, :cond_allow_login_screen
+                    iget-object v0, p0, Lcom/dainikbhaskar/features/login/ui/mobile/LoginFragment;->e:Lbt4;
+                    if-eqz v0, :cond_allow_login_screen
+                    iget-object v0, v0, Lbt4;->l:Ljava/lang/Object;
+                    check-cast v0, Landroid/view/View;
+                    if-eqz v0, :cond_allow_login_screen
+                    const/4 v1, 0x0
+                    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+                    invoke-virtual {v0}, Landroid/view/View;->performClick()Z
+                    :cond_allow_login_screen
+                    nop
+                """
+            )
+        }
+    }
+}
+
 // ─── Top-level exported patch ────────────────────────────────────────────────
 
 @Suppress("unused")
@@ -255,4 +285,5 @@ val unlockPremiumPatch = patch(
     dependsOn(newsDetailApiVersionPatch)
     dependsOn(injectApiToolbarButtonPatch)
     dependsOn(forceActivePremiumStatusUiPatch)
+    dependsOn(restrictLoginToEpaperAndProfilePatch)
 }

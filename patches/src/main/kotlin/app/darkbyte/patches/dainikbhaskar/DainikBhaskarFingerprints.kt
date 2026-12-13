@@ -277,3 +277,10 @@ internal object SubscriptionStatusEmitFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;", "Lu82;")
 )
+
+internal object LoginFragmentOnViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/features/login/ui/mobile/LoginFragment;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
+)

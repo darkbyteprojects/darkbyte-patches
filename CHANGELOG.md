@@ -1,3 +1,9 @@
+## [1.3.1-dev.5](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1-dev.4...v1.3.1-dev.5) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **Dainik Bhaskar - Unlock Premium:** Control login screen rendering ([5889436](https://github.com/darkbyteprojects/darkbyte-patches/commit/5889436c625a782831f4ff0f54070c68bb9d2b3b))
+
 ## [1.3.1-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1-dev.3...v1.3.1-dev.4) (2026-12-13)
 
 ### 🐛 Bug Fixes

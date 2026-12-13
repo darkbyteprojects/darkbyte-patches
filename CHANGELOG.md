@@ -1,3 +1,9 @@
+## [1.3.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.0...v1.3.1-dev.1) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **Dainik Bhaskar:** Fix crash on E-paper. ([4b59365](https://github.com/darkbyteprojects/darkbyte-patches/commit/4b59365cc9d79e0eab744e61bbc0eba1b02ee300))
+
 ## [1.3.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.2.0...v1.3.0) (2026-12-10)
 
 ### ✨ New Features

@@ -249,28 +249,25 @@ private val restrictLoginToEpaperAndProfilePatch = patch {
             )
         }
 
-        // 2. In f37.invokeSuspend, before emitting Lm37.a (show login), complete flow via Lg37.a(Z) unless allowed
-        val f37Method = LoginFlowControllerCoroutineFingerprint.method
-        val f37Insns = f37Method.implementation!!.instructions
-        for (i in f37Insns.indices.reversed()) {
-            val insn = f37Insns[i]
-            if (insn.opcode == Opcode.SGET_OBJECT && insn is ReferenceInstruction) {
-                if (insn.reference.toString().contains("Lm37;")) {
-                    f37Method.addInstructions(
-                        i,
-                        """
-                            invoke-static {}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->isCurrentLoginSourceAllowed()Z
-                            move-result v0
-                            if-nez v0, :cond_allow_lm37
-                            const/4 v0, 0x0
-                            invoke-virtual {v2, v0}, Lg37;->a(Z)V
-                            goto :goto_11
-                            :cond_allow_lm37
-                            nop
-                        """
-                    )
-                }
-            }
+        // 2. In LoginFlowControllerFragment.onViewCreated, if source is not allowed, complete flow via Lg37.a(Z)
+        val onViewCreatedMethod = LoginFlowControllerOnViewCreatedFingerprint.method
+        val viewCreatedInsns = onViewCreatedMethod.implementation!!.instructions
+        val viewCreatedReturnIdx = viewCreatedInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+        if (viewCreatedReturnIdx >= 0) {
+            onViewCreatedMethod.addInstructions(
+                viewCreatedReturnIdx,
+                """
+                    invoke-static {}, Lapp/darkbyte/extension/dainikbhaskar/DainikBhaskarExtension;->isCurrentLoginSourceAllowed()Z
+                    move-result v0
+                    if-nez v0, :cond_allow_flow_controller
+                    invoke-virtual {p0}, Lcom/dainikbhaskar/loginprofilepreferences/ui/LoginFlowControllerFragment;->i()Lg37;
+                    move-result-object v0
+                    const/4 v1, 0x0
+                    invoke-virtual {v0, v1}, Lg37;->a(Z)V
+                    :cond_allow_flow_controller
+                    nop
+                """
+            )
         }
     }
 }

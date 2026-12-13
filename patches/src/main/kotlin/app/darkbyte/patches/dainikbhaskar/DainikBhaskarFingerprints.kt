@@ -285,9 +285,9 @@ internal object LoginFlowControllerOnCreateFingerprint : Fingerprint(
     parameters = listOf("Landroid/os/Bundle;")
 )
 
-internal object LoginFlowControllerCoroutineFingerprint : Fingerprint(
-    definingClass = "Lf37;",
-    name = "invokeSuspend",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;")
+internal object LoginFlowControllerOnViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/loginprofilepreferences/ui/LoginFlowControllerFragment;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
 )

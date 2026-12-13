@@ -302,6 +302,9 @@ public final class DainikBhaskarExtension {
         if (lower.contains("e-paper") || lower.contains("epaper")) {
             return true;
         }
+        if (lower.contains("coupon") || lower.contains("subscription") || lower.contains("offer") || lower.contains("membership") || lower.contains("reward")) {
+            return true;
+        }
         return false;
     }
 

@@ -1,3 +1,9 @@
+## [1.3.1-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1-dev.1...v1.3.1-dev.2) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **Dainik Bhaskar:** Stop forcing login screen on startup. ([1a89d7d](https://github.com/darkbyteprojects/darkbyte-patches/commit/1a89d7d3b5d29d87a997eb0fafea14c2aff44159))
+
 ## [1.3.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.0...v1.3.1-dev.1) (2026-12-13)
 
 ### 🐛 Bug Fixes

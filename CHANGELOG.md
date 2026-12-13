@@ -1,3 +1,9 @@
+## [1.3.1-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1-dev.2...v1.3.1-dev.3) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **Dainik Bhaskar:** minor fixes ([bbe0159](https://github.com/darkbyteprojects/darkbyte-patches/commit/bbe0159482b763fc8dc5853b3ec90336f96ef2b5))
+
 ## [1.3.1-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1-dev.1...v1.3.1-dev.2) (2026-12-13)
 
 ### 🐛 Bug Fixes

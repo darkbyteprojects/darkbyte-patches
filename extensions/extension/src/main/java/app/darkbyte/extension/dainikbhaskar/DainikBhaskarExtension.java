@@ -2,63 +2,39 @@ package app.darkbyte.extension.dainikbhaskar;
 
 import android.animation.ArgbEvaluator;
 import android.animation.ValueAnimator;
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
 import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.Animation;
 import android.view.animation.LinearInterpolator;
 import android.view.animation.OvershootInterpolator;
-import android.view.animation.RotateAnimation;
-import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.Collection;
 
 @SuppressWarnings("unused")
 public final class DainikBhaskarExtension {
 
     private static final int API_BTN_TAG = 0x44420001;
-    private static final int API_LABEL_TAG = 0x44420003;
-    private static final int COLOR_API_1_0 = Color.WHITE;
-    private static final int COLOR_API_2_0_LABEL = 0xCCFFFFFF;
-    private static final int COLOR_API_2_0_ICON = 0x99FFFFFF;
 
-    private static volatile WeakReference<TextView> apiLabelRef = null;
     private static volatile boolean useApiV1 = false;
-    private static volatile boolean isPinned = false;
-    private static volatile boolean pendingRetry = false;
-    private static volatile boolean autoFallbackDoneForStory = false;
     private static volatile boolean isLoading = false;
-    private static volatile long activeStoryId = Long.MIN_VALUE;
-    private static volatile String activeFetchedApiVersion = null;
     private static volatile WeakReference<Object> fragmentRef = null;
     private static volatile WeakReference<Object> viewModelRef = null;
     private static volatile WeakReference<Object> subscriptionViewModelRef = null;
-    private static volatile WeakReference<ImageView> apiButtonRef = null;
     private static volatile WeakReference<ApiPillSwitchView> apiPillRef = null;
     private static volatile Method refreshMethod = null;
     private static final int COLOR_PILL_TRACK_OFF = 0x40FFFFFF;
     private static final int COLOR_PILL_TRACK_ON = 0xFFFF6D00;
     private static final int COLOR_PILL_THUMB = Color.WHITE;
-    private static final int COLOR_PILL_TEXT_ON = Color.WHITE;
-    private static final int COLOR_PILL_TEXT_OFF = 0xCCFFFFFF;
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static final Runnable LOADING_TIMEOUT_RUNNABLE = new Runnable() {
@@ -115,20 +91,7 @@ public final class DainikBhaskarExtension {
     public static boolean toggleApiVersion() {
         boolean nextV1 = !useApiV1;
         useApiV1 = nextV1;
-        isPinned = true;
         return nextV1;
-    }
-
-    public static void setApiVersionAuto(boolean v1) {
-        // Automatic API switching disabled; keep manual selection unchanged.
-    }
-
-    public static boolean isPinned() {
-        return isPinned;
-    }
-
-    public static void clearPin() {
-        isPinned = false;
     }
 
     public static boolean handleMenuItemTap(int itemId) {
@@ -147,10 +110,6 @@ public final class DainikBhaskarExtension {
 
     public static String getApiMenuTitle() {
         return "API: " + getShortApiVersionText() + " ✓";
-    }
-
-    public static void onApiVersionUsed(String version) {
-        // Automatic API state syncing disabled; button reflects manual toggle state only.
     }
 
     public static void setFragmentRef(Object fragment) {
@@ -445,7 +404,6 @@ public final class DainikBhaskarExtension {
     public static final class ApiPillSwitchView extends View {
         private float thumbPos = 0f; // 0f = off (left), 1f = on (right)
         private int trackColor = COLOR_PILL_TRACK_OFF;
-        private boolean checked = false;
         private boolean loading = false;
         private float spinAngle = 0f;
         private ValueAnimator positionAnim;
@@ -468,7 +426,6 @@ public final class DainikBhaskarExtension {
         }
 
         public void setChecked(boolean isOn, boolean animate) {
-            checked = isOn;
             float targetPos = isOn ? 1f : 0f;
             int targetColor = isOn ? COLOR_PILL_TRACK_ON : COLOR_PILL_TRACK_OFF;
 
@@ -635,8 +592,6 @@ public final class DainikBhaskarExtension {
         });
     }
 
-    // (icon-tint/spinner logic now lives inside ApiPillSwitchView.onDraw / setLoading)
-
     public static boolean forceActivePremiumState(Object emitterObj, Object emittedObj) {
         if (emitterObj == null) return false;
         try {
@@ -772,18 +727,6 @@ public final class DainikBhaskarExtension {
         } catch (Throwable ignored) {
         }
         return null;
-    }
-
-    private static Class<?> resolveClass(String primaryName, String fallbackName) {
-        try {
-            return Class.forName(primaryName);
-        } catch (ClassNotFoundException ignored) {
-            try {
-                return Class.forName(fallbackName);
-            } catch (ClassNotFoundException ignoredFallback) {
-                return null;
-            }
-        }
     }
 
     private static void setObjectField(Object obj, String fieldName, Object value) {

@@ -1,3 +1,9 @@
+## [1.4.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **Divya Bhaskar - Unlock Premium:** Adds manual premium switching in news page ([1b53c9d](https://github.com/darkbyteprojects/darkbyte-patches/commit/1b53c9da8c3864bab952a4cfc587b3161ff7ad56))
+
 ## [1.4.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1...v1.4.0-dev.1) (2026-12-14)
 
 ### ✨ New Features

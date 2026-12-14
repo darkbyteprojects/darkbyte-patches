@@ -11,7 +11,7 @@ Morphe patches for android apps.
 Click the button below, or manually add this repo URL to Morphe Manager: `https://github.com/darkbyteprojects/darkbyte-patches`
 
 <a href="https://morphe.software/add-source?github=darkbyteprojects/darkbyte-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add DarkBytePatches" height="48">
 </a>
 
 ## 🩹 Patches list

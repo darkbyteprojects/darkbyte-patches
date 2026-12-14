@@ -277,7 +277,7 @@ private val restrictLoginToEpaperAndProfilePatch = patch {
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
-    description = "Unlocks e-paper access on login, unlock full news and video without login and adds manual API switching.",
+    description = "Unlocks e-paper access on login, unlock full news and video without login and adds manual premium switching.",
     default = true
 ) {
     compatibleWith(DAINIKBHASKAR_COMPATIBILITY)

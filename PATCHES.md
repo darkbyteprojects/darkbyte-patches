@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.1** (`main`) · **7 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.4.0-dev.1** (`dev`) · **7 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|
 | **Disable ads and trackers** | Disables Firebase Analytics, Mixpanel, Comscore, Facebook SDK, Bhaskar analytics tracking, and non-DB API telemetry. |
 | **Remove Screenshot Detection** | Removes FLAG_SECURE (blank screen in screen mirroring) and disables screenshot detection callbacks. |
-| **Unlock premium** | Unlocks e-paper access on login, unlock full news and video without login and adds manual API switching. |
+| **Unlock premium** | Unlocks e-paper access on login, unlock full news and video without login and adds manual premium switching. |
 
 ---
 

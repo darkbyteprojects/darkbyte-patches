@@ -4,7 +4,7 @@ Custom Morphe patches.
 
 ## ❓ About
 
-Morphe patches for android apps.
+Morphe patches for Android apps.
 
 ### How to use these patches
 

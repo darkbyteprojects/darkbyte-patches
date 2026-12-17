@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.4.0** (`main`) · **7 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.3** (`dev`) · **7 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -18,7 +18,7 @@
 
 ## Divya Bhaskar (com.ak.ta.divya.bhaskar.activity)
 
-**Supported versions:** `17.2.0`
+**Supported versions:** `17.4.0`
 
 | Patch | Details |
 |---|---|

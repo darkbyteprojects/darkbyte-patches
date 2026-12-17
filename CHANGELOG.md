@@ -1,3 +1,9 @@
+## [1.5.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-17)
+
+### ✨ New Features
+
+* **Divya Bhaskar - Unlock Premium:** Persist API version toggle state using SharedPreferences ([1bfc2d0](https://github.com/darkbyteprojects/darkbyte-patches/commit/1bfc2d092f1d089b472475a04249a13888062140))
+
 ## [1.5.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-17)
 
 ### ✨ New Features

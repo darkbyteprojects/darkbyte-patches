@@ -523,7 +523,7 @@ public final class DivyaBhaskarExtension {
                 return;
             }
             Object target = getObjectField(emitterObj, "b");
-            if (target == null || !"jub".equals(target.getClass().getName())) {
+            if (target == null || !"y19".equals(target.getClass().getName())) {
                 return;
             }
             Object liveDataObj = getObjectField(target, "g");
@@ -532,8 +532,8 @@ public final class DivyaBhaskarExtension {
             Class<?> subDataCls = Class.forName("com.dainikbhaskar.libraries.subscriptioncommons.data.repository.SubscriptionData");
             Class<?> configEntityCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscriptionConfigEntity");
             Class<?> userConfigCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscribedUserConfigEntity");
-            Class<?> gubCls = Class.forName("gub");
-            Class<?> dw3Cls = Class.forName("dw3");
+            Class<?> gubCls = Class.forName("sxb");
+            Class<?> dw3Cls = Class.forName("kx3");
 
             java.util.List<String> features = new java.util.ArrayList<String>();
             features.add("Complete Ad-Free News & E-Paper Access");

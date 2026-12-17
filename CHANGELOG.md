@@ -1,3 +1,9 @@
+## [1.5.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-17)
+
+### ✨ New Features
+
+* **Divya Bhaskar:** bump version `17.2.0` to `17.4.0` ([a97c5d2](https://github.com/darkbyteprojects/darkbyte-patches/commit/a97c5d20058e69ac8db6659539a759235f48c554))
+
 ## [1.4.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1...v1.4.0) (2026-12-15)
 
 ### ✨ New Features

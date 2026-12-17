@@ -1,3 +1,9 @@
+## [1.5.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-17)
+
+### ✨ New Features
+
+* **Dainik Bhaskar - Unlock Premium:** Persist API version toggle state using SharedPreferences ([1e87b2f](https://github.com/darkbyteprojects/darkbyte-patches/commit/1e87b2f09a73b24ecd2d6f21c2c88cf570d22839))
+
 ## [1.5.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-17)
 
 ### ✨ New Features

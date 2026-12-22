@@ -17,12 +17,13 @@ Click the button below, or manually add this repo URL to Morphe Manager: `https:
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.5.0](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**7 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.6.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.6.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**8 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar-comaktadainikbhaskaractivity) | 3 | `17.4.0` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
-| 2 | [**Divya Bhaskar**](PATCHES.md#divya-bhaskar-comaktadivyabhaskaractivity) | 4 | `17.4.0` | [`com.ak.ta.divya.bhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.divya.bhaskar.activity) |
+| 1 | [**CREX**](PATCHES.md#crex-incricketexchangeappcricketexchange) | 1 | `26.12.05` | [`in.cricketexchange.app.cricketexchange`](https://play.google.com/store/apps/details?id=in.cricketexchange.app.cricketexchange) |
+| 2 | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar-comaktadainikbhaskaractivity) | 3 | `17.4.0` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
+| 3 | [**Divya Bhaskar**](PATCHES.md#divya-bhaskar-comaktadivyabhaskaractivity) | 4 | `17.4.0` | [`com.ak.ta.divya.bhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.divya.bhaskar.activity) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally

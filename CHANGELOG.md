@@ -1,3 +1,9 @@
+## [1.6.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-22)
+
+### ✨ New Features
+
+* **Crex:** Add `Unlock Premium` patch ([b2cd086](https://github.com/darkbyteprojects/darkbyte-patches/commit/b2cd0860a095a25399deae4547025b690d3c3d46))
+
 ## [1.5.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.4.0...v1.5.0) (2026-12-22)
 
 ### ✨ New Features

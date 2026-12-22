@@ -3,6 +3,7 @@ package app.darkbyte.extension.divyabhaskar;
 import android.animation.ArgbEvaluator;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -40,7 +41,12 @@ public final class DivyaBhaskarExtension {
         return currentChannel;
     }
 
+    private static final String PREFS_NAME = "db_ext_prefs";
+    private static final String KEY_USE_API_V1 = "use_api_v1";
+
     private static volatile boolean useApiV1 = false;
+    private static volatile boolean prefsLoaded = false;
+    private static volatile Context appContext = null;
     private static volatile boolean isLoading = false;
     private static volatile WeakReference<Object> fragmentRef = null;
     private static volatile WeakReference<Object> viewModelRef = null;
@@ -89,7 +95,54 @@ public final class DivyaBhaskarExtension {
         return null;
     }
 
+    private static Context resolveAppContext(Context fallback) {
+        if (appContext != null) {
+            return appContext;
+        }
+        if (fallback != null) {
+            Context app = fallback.getApplicationContext();
+            appContext = app != null ? app : fallback;
+            return appContext;
+        }
+        try {
+            Class<?> atClass = Class.forName("android.app.ActivityThread");
+            Method currentApp = atClass.getMethod("currentApplication");
+            Object appObj = currentApp.invoke(null);
+            if (appObj instanceof Context) {
+                appContext = (Context) appObj;
+                return appContext;
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static void ensurePrefsLoaded(Context fallback) {
+        if (prefsLoaded) return;
+        Context ctx = resolveAppContext(fallback);
+        if (ctx == null) return;
+        try {
+            SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            useApiV1 = prefs.getBoolean(KEY_USE_API_V1, false);
+            prefsLoaded = true;
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void saveApiV1State(Context fallback, boolean enabled) {
+        Context ctx = resolveAppContext(fallback);
+        if (ctx == null) return;
+        try {
+            ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean(KEY_USE_API_V1, enabled)
+                    .apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static boolean isCurrentStateV1() {
+        ensurePrefsLoaded(null);
         return useApiV1;
     }
 
@@ -98,8 +151,11 @@ public final class DivyaBhaskarExtension {
     }
 
     public static boolean toggleApiVersion() {
+        ensurePrefsLoaded(null);
         boolean nextV1 = !useApiV1;
         useApiV1 = nextV1;
+        prefsLoaded = true;
+        saveApiV1State(null, nextV1);
         return nextV1;
     }
 
@@ -283,6 +339,7 @@ public final class DivyaBhaskarExtension {
             if (actionMenuView == null) return;
 
             Context ctx = toolbarGroup.getContext();
+            ensurePrefsLoaded(ctx);
 
             final ApiPillSwitchView pill = new ApiPillSwitchView(ctx);
             pill.setTag(API_BTN_TAG);
@@ -523,7 +580,7 @@ public final class DivyaBhaskarExtension {
                 return;
             }
             Object target = getObjectField(emitterObj, "b");
-            if (target == null || !"jub".equals(target.getClass().getName())) {
+            if (target == null || !"y19".equals(target.getClass().getName())) {
                 return;
             }
             Object liveDataObj = getObjectField(target, "g");
@@ -532,8 +589,8 @@ public final class DivyaBhaskarExtension {
             Class<?> subDataCls = Class.forName("com.dainikbhaskar.libraries.subscriptioncommons.data.repository.SubscriptionData");
             Class<?> configEntityCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscriptionConfigEntity");
             Class<?> userConfigCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscribedUserConfigEntity");
-            Class<?> gubCls = Class.forName("gub");
-            Class<?> dw3Cls = Class.forName("dw3");
+            Class<?> gubCls = Class.forName("sxb");
+            Class<?> dw3Cls = Class.forName("kx3");
 
             java.util.List<String> features = new java.util.ArrayList<String>();
             features.add("Complete Ad-Free News & E-Paper Access");

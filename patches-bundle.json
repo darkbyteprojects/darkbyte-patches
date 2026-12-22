@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T06:08:59",
-  "description": "## [1.4.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.3.1...v1.4.0) (2026-12-15)\n\n### ✨ New Features\n\n* **Dainik Bhaskar - Unlock Premium:** Adds manual premium switching in news page ([c90b166](https://github.com/darkbyteprojects/darkbyte-patches/commit/c90b1667df2c3d22305879501a538862ed39fcb6))\n* **Divya Bhaskar - Unlock Premium:** Adds manual premium switching in news page ([1b53c9d](https://github.com/darkbyteprojects/darkbyte-patches/commit/1b53c9da8c3864bab952a4cfc587b3161ff7ad56))",
-  "download_url": "https://github.com/darkbyteprojects/darkbyte-patches/releases/download/v1.4.0/patches-1.4.0.mpp",
+  "created_at": "2026-12-22T06:18:53",
+  "description": "## [1.5.0-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0-dev.3...v1.5.0-dev.4) (2026-12-22)\n\n### ✨ New Features\n\n* **Dainik Bhaskar:** bump version `17.3.0` to `17.4.0` ([d8f1343](https://github.com/darkbyteprojects/darkbyte-patches/commit/d8f134313bb6bd41a8fc320d99810683b3cbb5be))",
+  "download_url": "https://github.com/darkbyteprojects/darkbyte-patches/releases/download/v1.5.0-dev.4/patches-1.5.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.4.0"
+  "version": "1.5.0-dev.4"
 }

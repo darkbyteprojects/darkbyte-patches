@@ -3,6 +3,7 @@ package app.darkbyte.extension.dainikbhaskar;
 import android.animation.ArgbEvaluator;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -25,7 +26,12 @@ public final class DainikBhaskarExtension {
 
     private static final int API_BTN_TAG = 0x44420001;
 
+    private static final String PREFS_NAME = "db_ext_prefs";
+    private static final String KEY_USE_API_V1 = "use_api_v1";
+
     private static volatile boolean useApiV1 = false;
+    private static volatile boolean prefsLoaded = false;
+    private static volatile Context appContext = null;
     private static volatile boolean isLoading = false;
     private static volatile WeakReference<Object> fragmentRef = null;
     private static volatile WeakReference<Object> viewModelRef = null;
@@ -80,7 +86,54 @@ public final class DainikBhaskarExtension {
         return null;
     }
 
+    private static Context resolveAppContext(Context fallback) {
+        if (appContext != null) {
+            return appContext;
+        }
+        if (fallback != null) {
+            Context app = fallback.getApplicationContext();
+            appContext = app != null ? app : fallback;
+            return appContext;
+        }
+        try {
+            Class<?> atClass = Class.forName("android.app.ActivityThread");
+            Method currentApp = atClass.getMethod("currentApplication");
+            Object appObj = currentApp.invoke(null);
+            if (appObj instanceof Context) {
+                appContext = (Context) appObj;
+                return appContext;
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static void ensurePrefsLoaded(Context fallback) {
+        if (prefsLoaded) return;
+        Context ctx = resolveAppContext(fallback);
+        if (ctx == null) return;
+        try {
+            SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            useApiV1 = prefs.getBoolean(KEY_USE_API_V1, false);
+            prefsLoaded = true;
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void saveApiV1State(Context fallback, boolean enabled) {
+        Context ctx = resolveAppContext(fallback);
+        if (ctx == null) return;
+        try {
+            ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean(KEY_USE_API_V1, enabled)
+                    .apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static boolean isCurrentStateV1() {
+        ensurePrefsLoaded(null);
         return useApiV1;
     }
 
@@ -89,8 +142,11 @@ public final class DainikBhaskarExtension {
     }
 
     public static boolean toggleApiVersion() {
+        ensurePrefsLoaded(null);
         boolean nextV1 = !useApiV1;
         useApiV1 = nextV1;
+        prefsLoaded = true;
+        saveApiV1State(null, nextV1);
         return nextV1;
     }
 
@@ -199,7 +255,7 @@ public final class DainikBhaskarExtension {
             Method getVm = fragment.getClass().getMethod("j");
             getVm.setAccessible(true);
             final Object vm = getVm.invoke(fragment);
-            if (vm != null && "osb".equals(vm.getClass().getName())) {
+            if (vm != null && "xxb".equals(vm.getClass().getName())) {
                 subscriptionViewModelRef = new WeakReference<>(vm);
                 pushActiveSubscriptionToViewModel(vm, null);
             }
@@ -333,7 +389,7 @@ public final class DainikBhaskarExtension {
         });
     }
 
-     private static String getShortApiVersionText() {
+    private static String getShortApiVersionText() {
         return isCurrentStateV1() ? "1.0" : "2.0";
     }
 
@@ -355,6 +411,7 @@ public final class DainikBhaskarExtension {
             if (actionMenuView == null) return;
 
             Context ctx = toolbarGroup.getContext();
+            ensurePrefsLoaded(ctx);
 
             final ApiPillSwitchView pill = new ApiPillSwitchView(ctx);
             pill.setTag(API_BTN_TAG);
@@ -600,10 +657,10 @@ public final class DainikBhaskarExtension {
                 return false;
             }
             Object target = getObjectField(emitterObj, "b");
-            if (target == null || !"osb".equals(target.getClass().getName())) {
+            if (target == null || !"xxb".equals(target.getClass().getName())) {
                 target = subscriptionViewModelRef != null ? subscriptionViewModelRef.get() : null;
             }
-            if (target == null || !"osb".equals(target.getClass().getName())) {
+            if (target == null || !"xxb".equals(target.getClass().getName())) {
                 return false;
             }
             subscriptionViewModelRef = new WeakReference<>(target);
@@ -616,15 +673,15 @@ public final class DainikBhaskarExtension {
 
     private static void pushActiveSubscriptionToViewModel(Object target, Object emittedObj) {
         try {
-            if (target == null || !"osb".equals(target.getClass().getName())) return;
+            if (target == null || !"xxb".equals(target.getClass().getName())) return;
             Object liveDataObj = getObjectField(target, "g");
             if (liveDataObj == null) return;
 
             Class<?> subDataCls = Class.forName("com.dainikbhaskar.libraries.subscriptioncommons.data.repository.SubscriptionData");
             Class<?> configEntityCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscriptionConfigEntity");
             Class<?> userConfigCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscribedUserConfigEntity");
-            Class<?> kubCls = Class.forName("lsb");
-            Class<?> hw3Cls = Class.forName("xv3");
+            Class<?> kubCls = Class.forName("uxb");
+            Class<?> hw3Cls = Class.forName("jx3");
 
             java.util.List<String> features = new java.util.ArrayList<String>();
             features.add("Complete Ad-Free News & E-Paper Access");

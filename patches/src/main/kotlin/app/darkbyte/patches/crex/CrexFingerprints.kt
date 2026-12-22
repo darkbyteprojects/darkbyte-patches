@@ -111,3 +111,24 @@ internal object FanCodeErrorFingerprint : Fingerprint(
         string("Error loading media"),
     ),
 )
+
+internal object PremiumPurchasePlanToggleFingerprint : Fingerprint(
+    definingClass = "Lin/cricketexchange/app/cricketexchange/premium/view/PremiumPurchaseActivity;",
+    name = "H2",
+    returnType = "V",
+    parameters = listOf("Z"),
+)
+
+internal object PremiumPurchaseAlreadyPremiumFingerprint : Fingerprint(
+    definingClass = "Lin/cricketexchange/app/cricketexchange/premium/view/PremiumPurchaseActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lin/cricketexchange/app/cricketexchange/utils/StaticHelper;",
+            name = "n1",
+        ),
+        opcode(Opcode.IF_NEZ),
+    ),
+)

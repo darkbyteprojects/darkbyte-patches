@@ -55,6 +55,40 @@ private val unlockAdsAndExpirySubPatch = patch {
             val register = classInitializer.getInstruction<OneRegisterInstruction>(index).registerA
             classInitializer.addInstructions(index, "const/16 v$register, 0x0")
         }
+
+        // Hide Select a Plan (rv_plans, tv_select_plan, ll_continue) in PremiumPurchaseActivity
+        PremiumPurchasePlanToggleFingerprint.match().method.addInstructions(
+            0,
+            "const/4 p1, 0x0",
+        )
+
+        // Force ll_already_premium (0x7f0a0fc3) to VISIBLE (0x0) instead of GONE (0x8)
+        val alreadyPremium = PremiumPurchaseAlreadyPremiumFingerprint.match()
+        val method = alreadyPremium.method
+        val instructions = method.instructions.toList()
+        val alreadyPremiumIdIndex = instructions.indexOfFirst { instruction ->
+            (instruction as? com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction)
+                ?.narrowLiteral == 0x7f0a0fc3
+        }
+        if (alreadyPremiumIdIndex != -1) {
+            val goneConst = instructions.withIndex().firstOrNull { (index, instruction) ->
+                index > alreadyPremiumIdIndex &&
+                    instruction.opcode == Opcode.CONST_16 &&
+                    (instruction as? com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction)
+                        ?.narrowLiteral == 0x8
+            }
+            if (goneConst != null) {
+                val reg = (goneConst.value as OneRegisterInstruction).registerA
+                val setVisIndex = instructions.withIndex().firstOrNull { (index, instruction) ->
+                    index > goneConst.index &&
+                        instruction.opcode == Opcode.INVOKE_VIRTUAL &&
+                        ((instruction as? ReferenceInstruction)?.reference as? MethodReference)?.name == "setVisibility"
+                }?.index
+                if (setVisIndex != null) {
+                    method.addInstructions(setVisIndex, "const/4 v$reg, 0x0")
+                }
+            }
+        }
     }
 }
 

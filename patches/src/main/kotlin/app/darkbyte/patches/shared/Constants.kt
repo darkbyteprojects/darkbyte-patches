@@ -44,4 +44,14 @@ object Constants {
             )
         )
     )
+
+    val HABITKIT_COMPATIBILITY = Compatibility(
+        name = "HabitKit",
+        packageName = "com.roehl.habitkit",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x4CAF50,
+        targets = listOf(
+            AppTarget(version = "1.19.5")
+        )
+    )
 }

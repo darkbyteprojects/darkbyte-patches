@@ -32,4 +32,16 @@ object Constants {
             )
         )
     )
+
+    val CREX_COMPATIBILITY = Compatibility(
+        name = "CREX",
+        packageName = "in.cricketexchange.app.cricketexchange",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xA8805C,
+        targets = listOf(
+            AppTarget(
+                version = "26.12.05"
+            )
+        )
+    )
 }

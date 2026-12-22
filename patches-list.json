@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0-dev.1",
+  "version": "1.6.0-dev.2",
   "patches": [
     {
       "name": "Disable ads and trackers",
@@ -244,6 +244,33 @@
                 "X86_64": 706,
                 "X86": 706
               },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
+      "description": "Unlocks all premium features.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.roehl.habitkit",
+          "name": "HabitKit",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4CAF50",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.19.5",
+              "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
               "description": null

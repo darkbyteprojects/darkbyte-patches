@@ -1,3 +1,9 @@
+## [1.6.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-22)
+
+### ✨ New Features
+
+* **HabitKit:** Add `Unlock Premium` patch ([c8d8d86](https://github.com/darkbyteprojects/darkbyte-patches/commit/c8d8d862d6182c0b20dc8ec8d9215206be610dc4))
+
 ## [1.6.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-22)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.1** (`dev`) · **8 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.2** (`dev`) · **9 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -36,5 +36,15 @@
 | **Remove Screenshot Detection** | Removes FLAG_SECURE (blank screen in screen mirroring) and disables screenshot detection callbacks. |
 | **Restore notifications** | Spoofs the original signing certificate SHA-1 and package name in Firebase Installations requests and normalizes the default notification channel so push notifications work after re-signing. |
 | **Unlock Premium** | Unlocks e-paper access on login, unlock full news and video without login and adds manual premium switching in news feed. |
+
+---
+
+## HabitKit (com.roehl.habitkit)
+
+**Supported versions:** `1.19.5`
+
+| Patch | Details |
+|---|---|
+| **Unlock Premium** | Unlocks all premium features. |
 
 ---

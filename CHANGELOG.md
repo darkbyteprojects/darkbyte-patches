@@ -1,3 +1,9 @@
+## [1.6.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-22)
+
+### ✨ New Features
+
+* **Crex:** Add `MicroG support` patch ([13f7c2e](https://github.com/darkbyteprojects/darkbyte-patches/commit/13f7c2e165d02ae3dfa03c3fda391691ca1628b6))
+
 ## [1.6.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-22)
 
 ### ✨ New Features

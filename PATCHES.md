@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.2** (`dev`) · **9 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.3** (`dev`) · **10 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Patch | Details |
 |---|---|
+| **MicroG support** | Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds.<br><sub>Options: GmsCore vendor group ID, Original signing certificate SHA-1</sub> |
 | **Unlock Premium** | Unlocks Premium, unlock fancode and removes ads. |
 
 ---

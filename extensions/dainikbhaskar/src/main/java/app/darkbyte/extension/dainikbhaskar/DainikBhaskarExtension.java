@@ -255,7 +255,7 @@ public final class DainikBhaskarExtension {
             Method getVm = fragment.getClass().getMethod("j");
             getVm.setAccessible(true);
             final Object vm = getVm.invoke(fragment);
-            if (vm != null && "osb".equals(vm.getClass().getName())) {
+            if (vm != null && "xxb".equals(vm.getClass().getName())) {
                 subscriptionViewModelRef = new WeakReference<>(vm);
                 pushActiveSubscriptionToViewModel(vm, null);
             }
@@ -389,7 +389,7 @@ public final class DainikBhaskarExtension {
         });
     }
 
-     private static String getShortApiVersionText() {
+    private static String getShortApiVersionText() {
         return isCurrentStateV1() ? "1.0" : "2.0";
     }
 
@@ -657,10 +657,10 @@ public final class DainikBhaskarExtension {
                 return false;
             }
             Object target = getObjectField(emitterObj, "b");
-            if (target == null || !"osb".equals(target.getClass().getName())) {
+            if (target == null || !"xxb".equals(target.getClass().getName())) {
                 target = subscriptionViewModelRef != null ? subscriptionViewModelRef.get() : null;
             }
-            if (target == null || !"osb".equals(target.getClass().getName())) {
+            if (target == null || !"xxb".equals(target.getClass().getName())) {
                 return false;
             }
             subscriptionViewModelRef = new WeakReference<>(target);
@@ -673,15 +673,15 @@ public final class DainikBhaskarExtension {
 
     private static void pushActiveSubscriptionToViewModel(Object target, Object emittedObj) {
         try {
-            if (target == null || !"osb".equals(target.getClass().getName())) return;
+            if (target == null || !"xxb".equals(target.getClass().getName())) return;
             Object liveDataObj = getObjectField(target, "g");
             if (liveDataObj == null) return;
 
             Class<?> subDataCls = Class.forName("com.dainikbhaskar.libraries.subscriptioncommons.data.repository.SubscriptionData");
             Class<?> configEntityCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscriptionConfigEntity");
             Class<?> userConfigCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscribedUserConfigEntity");
-            Class<?> kubCls = Class.forName("lsb");
-            Class<?> hw3Cls = Class.forName("xv3");
+            Class<?> kubCls = Class.forName("uxb");
+            Class<?> hw3Cls = Class.forName("jx3");
 
             java.util.List<String> features = new java.util.ArrayList<String>();
             features.add("Complete Ad-Free News & E-Paper Access");

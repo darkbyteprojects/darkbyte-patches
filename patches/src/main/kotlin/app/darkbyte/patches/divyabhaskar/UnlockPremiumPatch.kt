@@ -246,7 +246,7 @@ val unlockPremiumPatch = patch(
     default = true
 ) {
     compatibleWith(DIVYABHASKAR_COMPATIBILITY)
-    extendWith("extensions/extension.mpe")
+    extendWith("extensions/divyabhaskar.mpe")
 
     dependsOn(dismissMediaPreviewNudgeAndVideoGatePatch)
     dependsOn(hideNewsFeedAdsPatch)

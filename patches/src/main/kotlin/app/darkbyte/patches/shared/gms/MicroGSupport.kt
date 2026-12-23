@@ -517,17 +517,25 @@ internal fun rewriteMicroGStrings(vendorGroupId: String): Map<String, String> {
 
 /**
  * Matches Google Play services availability check (`public int (Context, int)`).
- * Matched as a public instance method without requiring `STATIC`.
+ * Older GMS client library versions expose this as a static method on
+ * `GooglePlayServicesUtilLight`; newer versions (seen in HabitKit 1.19.5)
+ * moved it to an instance method on `GoogleApiAvailabilityLight` instead.
+ * Some apps (CREX) ship BOTH classes simultaneously (compat shim kept
+ * alongside the real implementation), so matching "either" ambiguously
+ * fails with 2 hits. Each app's MicroG patch must declare which class it
+ * actually calls, via [googlePlayServicesAvailableFingerprint] below,
+ * rather than this fingerprint guessing.
  */
-internal object GooglePlayServicesAvailableFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/gms/common/GooglePlayServicesUtilLight;",
+internal fun googlePlayServicesAvailableFingerprint(definingClass: String): Fingerprint = Fingerprint(
+    definingClass = definingClass,
     name = "isGooglePlayServicesAvailable",
     parameters = listOf("Landroid/content/Context;", "I"),
     returnType = "I",
-    custom = { method, _ ->
-        AccessFlags.PUBLIC.isSet(method.accessFlags) && AccessFlags.STATIC.isSet(method.accessFlags)
-    },
+    custom = { method, _ -> AccessFlags.PUBLIC.isSet(method.accessFlags) },
 )
+
+internal const val GOOGLE_PLAY_SERVICES_UTIL_LIGHT = "Lcom/google/android/gms/common/GooglePlayServicesUtilLight;"
+internal const val GOOGLE_API_AVAILABILITY_LIGHT = "Lcom/google/android/gms/common/GoogleApiAvailabilityLight;"
 
 /**
  * Matches GoogleSignatureVerifier package certificate verification helper
@@ -656,6 +664,7 @@ internal fun applyStandardMicroGHooks(
     vendorGroupId: String,
     spoofedPackageName: String,
     spoofedSignatureSha1: String,
+    googlePlayServicesAvailableClass: String = GOOGLE_PLAY_SERVICES_UTIL_LIGHT,
 ) {
     val normalizedVendor = vendorGroupId.trim()
     if (!isValidVendorGroupId(normalizedVendor)) {
@@ -666,7 +675,7 @@ internal fun applyStandardMicroGHooks(
         throw PatchException("The signing certificate SHA-1 must be exactly 40 hex characters.")
     }
 
-    GooglePlayServicesAvailableFingerprint.match().method.returnEarly(0)
+    googlePlayServicesAvailableFingerprint(googlePlayServicesAvailableClass).match().method.returnEarly(0)
     injectGoogleSignatureVerifier(GoogleSignatureVerifierFingerprint.match().method, normalizedVendor)
     FrameworkCredentialProviderAvailableFingerprint.match().method.returnEarly(false)
     patchPlayServicesCredentialRouting()

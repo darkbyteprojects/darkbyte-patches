@@ -1,3 +1,9 @@
+## [1.6.0-dev.5](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.4...v1.6.0-dev.5) (2026-12-23)
+
+### ✨ New Features
+
+* **HabitKit - Unlock Premium:** Unlock `LIFETIME` subscription ([a61ec04](https://github.com/darkbyteprojects/darkbyte-patches/commit/a61ec04e9ea5ffdd5a523d5c97e9dccf5404d54e))
+
 ## [1.6.0-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2026-12-23)
 
 ### ✨ New Features

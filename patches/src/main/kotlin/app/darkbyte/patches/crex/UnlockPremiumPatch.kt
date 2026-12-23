@@ -196,7 +196,7 @@ private val unlockFanCodeSubPatch = patch {
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock Premium",
-    description = "Unlocks premium, unlock fancode and removes ads.",
+    description = "Unlocks fancode 5-minute stream limit and removes ads.",
     default = true,
 ) {
     compatibleWith(CREX_COMPATIBILITY)

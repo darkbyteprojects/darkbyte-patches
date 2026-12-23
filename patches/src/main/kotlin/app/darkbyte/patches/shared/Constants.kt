@@ -73,4 +73,18 @@ object Constants {
             )
         )
     )
+
+    val SAMSUNG_CAPTURE_COMPATIBILITY = Compatibility(
+        name = "Samsung Capture",
+        packageName = "com.samsung.android.app.smartcapture",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xF12828,
+        targets = listOf(
+            AppTarget(
+                version = "6.2.12",
+                minSdk = 33,
+                description = "needs Android 13 or newer"
+            )
+        )
+    )
 }

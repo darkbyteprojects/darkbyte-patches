@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0** (`main`) · **12 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.7.0-dev.1** (`dev`) · **14 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -58,5 +58,16 @@
 | Patch | Details |
 |---|---|
 | **Disable ads and trackers** | Removes ads and restores reminder receivers for Hindu Calendar. |
+
+---
+
+## Samsung Capture (com.samsung.android.app.smartcapture)
+
+**Supported versions:** `6.2.12`
+
+| Patch | Details |
+|---|---|
+| **Change package name** | Installs next to Samsung's own Samsung Capture on Galaxy phones (One UI Core).<br><sub>Options: Package name</sub> |
+| **Enable non-One UI ROM support** | Makes Samsung Capture's screen recorder and editor usable on non-One UI ROMs. |
 
 ---

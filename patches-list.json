@@ -1,7 +1,44 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0",
+  "version": "1.7.0-dev.1",
   "patches": [
+    {
+      "name": "Change package name",
+      "description": "Installs next to Samsung's own Samsung Capture on Galaxy phones (One UI Core).",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.samsung.android.app.smartcapture",
+          "name": "Samsung Capture",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F12828",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.2.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "Must be a valid Android package name.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.darkbyte.smartcapture",
+          "values": null
+        }
+      ]
+    },
     {
       "name": "Disable ads and trackers",
       "description": "Disables Firebase Analytics, Mixpanel, Comscore, Facebook SDK, Bhaskar analytics tracking, and non-DB API telemetry.",
@@ -94,6 +131,33 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable non-One UI ROM support",
+      "description": "Makes Samsung Capture's screen recorder and editor usable on non-One UI ROMs.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.samsung.android.app.smartcapture",
+          "name": "Samsung Capture",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F12828",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.2.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
             }
           ]
         }

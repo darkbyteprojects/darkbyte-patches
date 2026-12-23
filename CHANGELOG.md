@@ -1,3 +1,10 @@
+## [1.7.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0...v1.7.0-dev.1) (2026-12-23)
+
+### ✨ New Features
+
+* **Samsung Capture:** Add `Change package name` patch ([d159576](https://github.com/darkbyteprojects/darkbyte-patches/commit/d1595761c000a7ab54b25aaf77d2fd7e587f8461))
+* **Samsung Capture:** Add `Enable non-One UI ROM support` patch ([79b2a7c](https://github.com/darkbyteprojects/darkbyte-patches/commit/79b2a7c1b1330f61299a7fc7e20bd3c59feced90))
+
 ## [1.6.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0...v1.6.0) (2026-12-23)
 
 ### ✨ New Features

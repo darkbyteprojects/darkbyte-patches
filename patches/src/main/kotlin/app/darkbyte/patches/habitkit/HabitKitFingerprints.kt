@@ -29,6 +29,15 @@ object EntitlementInfoConstructorFingerprint : Fingerprint(
     ),
 )
 
+// RevenueCat CustomerInfo.<init> — stores the raw backend JSON into
+// subscriberJSONObject. Injection point for a fake "non_subscriptions"
+// lifetime transaction, read directly via JSONObject (not a Kotlin map).
+object CustomerInfoConstructorFingerprint : Fingerprint(
+    definingClass = "Lcom/revenuecat/purchases/CustomerInfo;",
+    name = "<init>",
+    returnType = "V",
+)
+
 // RevenueCat SubscriptionInfo.<init>(String, Date, SubscriptionInfoResponse)
 object SubscriptionInfoConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/revenuecat/purchases/SubscriptionInfo;",

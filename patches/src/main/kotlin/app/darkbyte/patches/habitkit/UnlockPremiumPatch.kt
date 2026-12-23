@@ -76,12 +76,41 @@ private val injectEntitlementMapSubPatch = patch {
     }
 }
 
+private val injectNonSubscriptionsJsonSubPatch = patch {
+    execute {
+        val ctor = CustomerInfoConstructorFingerprint.method
+        val insns = ctor.instructions.toList()
+
+        // Find the `iput-object pX, p0, CustomerInfo->subscriberJSONObject` store
+        val jsonStore = insns.withIndex().firstOrNull { (_, instruction) ->
+            instruction.opcode == Opcode.IPUT_OBJECT &&
+                ((instruction as? ReferenceInstruction)?.reference as? FieldReference)?.let {
+                    it.definingClass == "Lcom/revenuecat/purchases/CustomerInfo;" &&
+                        it.name == "subscriberJSONObject"
+                } == true
+        } ?: throw PatchException("HabitKit: CustomerInfo.subscriberJSONObject store was not found.")
+
+        val register = (jsonStore.value as TwoRegisterInstruction).registerA
+
+        // Rewrite the register that's about to be stored, passing it through
+        // the extension first so the fake non_subscriptions entry lands
+        // inside the JSONObject before it's ever read downstream.
+        ctor.addInstructions(
+            jsonStore.index,
+            """
+                invoke-static {v$register}, $EXT->injectNonSubscriptionsJson(Lorg/json/JSONObject;)Lorg/json/JSONObject;
+                move-result-object v$register
+            """.trimIndent(),
+        )
+    }
+}
+
 // ─── Top-level exported patch ────────────────────────────────────────────────
 
 @Suppress("unused")
 val habitKitPremiumPatch = patch(
     name = "Unlock Premium",
-    description = "Unlocks all premium features.",
+    description = "Unlocks lifetime subscription.",
     default = true,
 ) {
     compatibleWith(HABITKIT_COMPATIBILITY)
@@ -89,4 +118,5 @@ val habitKitPremiumPatch = patch(
 
     dependsOn(forceActiveSubscriptionsSubPatch)
     dependsOn(injectEntitlementMapSubPatch)
+    dependsOn(injectNonSubscriptionsJsonSubPatch)
 }

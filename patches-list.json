@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0-dev.5",
+  "version": "1.6.0-dev.6",
   "patches": [
     {
       "name": "Disable ads and trackers",
@@ -151,6 +151,56 @@
       ]
     },
     {
+      "name": "MicroG support",
+      "description": "Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.roehl.habitkit",
+          "name": "HabitKit",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4CAF50",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.19.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "gmsCoreVendorGroupId",
+          "title": "GmsCore vendor group ID",
+          "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.revanced -> app.revanced.android.gms).",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.revanced",
+          "values": {
+            "MicroG-RE (app.revanced)": "app.revanced",
+            "Vanced microG (com.mgoogle)": "com.mgoogle",
+            "Upstream microG (org.microg)": "org.microg"
+          }
+        },
+        {
+          "key": "spoofedSignatureSha1",
+          "title": "Original signing certificate SHA-1",
+          "description": "SHA-1 of HabitKit's original Play-signed certificate, presented by MicroG for Google Sign-In.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "e99936cd53ce81341729bdd0b608e29e299dc332",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Remove Screenshot Detection",
       "description": "Removes FLAG_SECURE (blank screen in screen mirroring) and disables screenshot detection callbacks.",
       "default": true,
@@ -248,7 +298,7 @@
     },
     {
       "name": "Unlock Premium",
-      "description": "Unlocks Premium, unlock fancode and removes ads.",
+      "description": "Unlocks premium, unlock fancode and removes ads.",
       "default": true,
       "category": null,
       "compatiblePackages": [

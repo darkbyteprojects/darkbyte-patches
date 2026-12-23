@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.5** (`dev`) · **11 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.6** (`dev`) · **12 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | Patch | Details |
 |---|---|
 | **MicroG support** | Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds.<br><sub>Options: GmsCore vendor group ID, Original signing certificate SHA-1</sub> |
-| **Unlock Premium** | Unlocks Premium, unlock fancode and removes ads. |
+| **Unlock Premium** | Unlocks premium, unlock fancode and removes ads. |
 
 ---
 
@@ -46,6 +46,7 @@
 
 | Patch | Details |
 |---|---|
+| **MicroG support** | Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.<br><sub>Options: GmsCore vendor group ID, Original signing certificate SHA-1</sub> |
 | **Unlock Premium** | Unlocks lifetime subscription. |
 
 ---

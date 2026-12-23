@@ -1,3 +1,9 @@
+## [1.6.0-dev.6](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.5...v1.6.0-dev.6) (2026-12-23)
+
+### ✨ New Features
+
+* **HabitKit:** Add `MicroG support` patch ([5fb9144](https://github.com/darkbyteprojects/darkbyte-patches/commit/5fb914444d6dcd417de0a675a303745df82aebfe))
+
 ## [1.6.0-dev.5](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.4...v1.6.0-dev.5) (2026-12-23)
 
 ### ✨ New Features

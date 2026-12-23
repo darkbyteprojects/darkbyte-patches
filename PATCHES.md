@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.3** (`dev`) · **10 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.4** (`dev`) · **11 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -47,5 +47,15 @@
 | Patch | Details |
 |---|---|
 | **Unlock Premium** | Unlocks all premium features. |
+
+---
+
+## Hindu Calendar (com.alokmandavgane.hinducalendar)
+
+**Supported versions:** `9.4.0`
+
+| Patch | Details |
+|---|---|
+| **Disable ads and trackers** | Removes ads and restores reminder receivers for Hindu Calendar. |
 
 ---

@@ -1,3 +1,9 @@
+## [1.6.0-dev.4](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2026-12-23)
+
+### ✨ New Features
+
+* **Hindu Calendar:** Add `Disable ads and trackers` patch ([a605a0a](https://github.com/darkbyteprojects/darkbyte-patches/commit/a605a0a2463b5a2fec3db643e8fa43b0d225efda))
+
 ## [1.6.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-22)
 
 ### ✨ New Features

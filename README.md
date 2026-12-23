@@ -4,11 +4,11 @@
 
 </div>
 
-## ❓ About
+### ❓ About
 
 Custom [Morphe](https://morphe.software) patches for unlocking features in Android apps.
 
-## 🚀 Usage
+### 🚀 Usage
 
 [![Add to Morphe Manager](https://img.shields.io/badge/Add%20to-Morphe%20Manager-blue?style=for-the-badge)](https://morphe.software/add-source?github=darkbyteprojects/darkbyte-patches)
 
@@ -18,7 +18,7 @@ Custom [Morphe](https://morphe.software) patches for unlocking features in Andro
 4. Select the app and apply patches in Morphe Manager
 
 
-## 🩹 Patches list
+### 🩹 Patches list
 
 <!-- PATCHES_START -->
 > **[v1.6.0-dev.6](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.6.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**12 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
@@ -38,17 +38,17 @@ Custom [Morphe](https://morphe.software) patches for unlocking features in Andro
 - The built patches `.mpp` file is found in `patches/build/libs/patches-*.mpp`
 - Patch the `.mpp` file using Morphe tools like any other patch bundle.
 
-## ⭐ Request a Patch
+### ⭐ Request a Patch
 
 Want a new app patched? [Open a patch request](https://github.com/darkbyteprojects/darkbyte-patches/issues/new?template=feature_request.yml).
 
 > **Note:** Not all apps can be patched. Server-side features (AI, cloud sync, server-validated subscriptions) cannot be bypassed.
 
-## 🐞 Report a Bug
+### 🐞 Report a Bug
 
 Found an issue with an existing patch? [Open a bug report](https://github.com/darkbyteprojects/darkbyte-patches/issues/new?template=bug_report.yml).
 
-## ⚠️ Disclaimer
+### ⚠️ Disclaimer
 
 > This project is provided for **educational and research purposes only**. The patches in this repository modify third-party applications and may violate the terms of service of those applications.
 >

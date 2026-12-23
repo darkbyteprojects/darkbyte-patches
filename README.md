@@ -57,6 +57,6 @@ Found an issue with an existing patch? [Open a bug report](https://github.com/da
 > - If you are a developer or rights holder and believe this project infringes on your rights, please [submit a takedown request](https://github.com/darkbyteprojects/darkbyte-patches/issues/new/choose) and the relevant patches will be **promptly removed**.
 > - Users are encouraged to **support developers** by purchasing legitimate subscriptions if they find the apps useful.
 
-## 📜 License
+### 📜 License
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE)

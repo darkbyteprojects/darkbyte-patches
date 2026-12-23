@@ -54,7 +54,7 @@ Found an issue with an existing patch? [Open a bug report](https://github.com/da
 >
 > - This project is **not affiliated** with any of the app developers listed above.
 > - Use these patches **at your own risk**. The author is not responsible for any consequences.
-> - If you are a developer or rights holder and believe this project infringes on your rights, please [submit a takedown request](https://github.com/darkbyteprojects/darkbyte-patches/issues) and the relevant patches will be **promptly removed**.
+> - If you are a developer or rights holder and believe this project infringes on your rights, please [submit a takedown request](https://github.com/darkbyteprojects/darkbyte-patches/issues/new/choose) and the relevant patches will be **promptly removed**.
 > - Users are encouraged to **support developers** by purchasing legitimate subscriptions if they find the apps useful.
 
 ## 📜 License

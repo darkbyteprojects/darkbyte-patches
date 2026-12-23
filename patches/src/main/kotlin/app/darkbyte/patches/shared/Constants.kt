@@ -56,4 +56,21 @@ object Constants {
             )
         )
     )
+
+    val HINDUCALENDAR_COMPATIBILITY = Compatibility(
+        name = "Hindu Calendar",
+        packageName = "com.alokmandavgane.hinducalendar",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xF89532,
+        signatures = setOf(
+            "1dc3da6664982c69c3c7326282beaf0c6f153daa7da36bd7ec4cd4313e664651",
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "9.4.0",
+                versionCode = 177,
+                minSdk = 28
+            )
+        )
+    )
 }

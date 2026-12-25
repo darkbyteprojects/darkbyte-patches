@@ -16,7 +16,7 @@ internal const val HABITKIT_ORIGINAL_CERT_SHA1 = "e99936cd53ce81341729bdd0b608e2
 @Suppress("unused")
 val habitKitMicroGSupportPatch = patch(
     name = "MicroG support",
-    description = "Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.",
+    description = "Redirects Google Play Services and Credential Manager to Morphe MicroG (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.",
     default = false,
 ) {
     compatibleWith(HABITKIT_COMPATIBILITY)

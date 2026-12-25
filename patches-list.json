@@ -193,12 +193,13 @@
         {
           "key": "gmsCoreVendorGroupId",
           "title": "GmsCore vendor group ID",
-          "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.revanced -> app.revanced.android.gms).",
+          "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.morphe -> app.morphe.android.gms).",
           "required": true,
           "type": "kotlin.String",
-          "default": "app.revanced",
+          "default": "app.morphe",
           "values": {
-            "MicroG-RE (app.revanced)": "app.revanced",
+            "Morphe MicroG (app.morphe)": "app.morphe",
+            "ReVanced microG (app.revanced)": "app.revanced",
             "Vanced microG (com.mgoogle)": "com.mgoogle",
             "Upstream microG (org.microg)": "org.microg"
           }
@@ -243,12 +244,13 @@
         {
           "key": "gmsCoreVendorGroupId",
           "title": "GmsCore vendor group ID",
-          "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.revanced -> app.revanced.android.gms).",
+          "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.morphe -> app.morphe.android.gms).",
           "required": true,
           "type": "kotlin.String",
-          "default": "app.revanced",
+          "default": "app.morphe",
           "values": {
-            "MicroG-RE (app.revanced)": "app.revanced",
+            "Morphe MicroG (app.morphe)": "app.morphe",
+            "ReVanced microG (app.revanced)": "app.revanced",
             "Vanced microG (com.mgoogle)": "com.mgoogle",
             "Upstream microG (org.microg)": "org.microg"
           }

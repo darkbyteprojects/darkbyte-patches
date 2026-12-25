@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.7.0-dev.1** (`dev`) · **14 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.7.0-dev.2** (`dev`) · **14 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Patch | Details |
 |---|---|
-| **MicroG support** | Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds.<br><sub>Options: GmsCore vendor group ID, Original signing certificate SHA-1</sub> |
+| **MicroG support** | Redirects Google Play Services and Credential Manager to Morphe MicroG (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds.<br><sub>Options: GmsCore vendor group ID, Original signing certificate SHA-1</sub> |
 | **Unlock Premium** | Unlocks fancode 5-minute stream limit and removes ads. |
 
 ---
@@ -46,7 +46,7 @@
 
 | Patch | Details |
 |---|---|
-| **MicroG support** | Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.<br><sub>Options: GmsCore vendor group ID, Original signing certificate SHA-1</sub> |
+| **MicroG support** | Redirects Google Play Services and Credential Manager to Morphe MicroG (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.<br><sub>Options: GmsCore vendor group ID, Original signing certificate SHA-1</sub> |
 | **Unlock Premium** | Unlocks lifetime subscription. |
 
 ---

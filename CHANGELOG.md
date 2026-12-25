@@ -1,3 +1,9 @@
+## [1.7.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-25)
+
+### ✨ New Features
+
+* **MicroG support:** Add Morphe MicroG as default package name `app.morphe.android.gms` ([01a25d6](https://github.com/darkbyteprojects/darkbyte-patches/commit/01a25d65eb921982e1ae7eb3235b4665cdd82cd0))
+
 ## [1.7.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0...v1.7.0-dev.1) (2026-12-23)
 
 ### ✨ New Features

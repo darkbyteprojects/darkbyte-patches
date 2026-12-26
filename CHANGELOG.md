@@ -1,3 +1,16 @@
+## [1.8.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.1-dev.1...v1.8.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* **Samsung Capture:** Add `Enable selfie camera overlay button` patch ([fd2ffa5](https://github.com/darkbyteprojects/darkbyte-patches/commit/fd2ffa5d76535f2cfab77872d80fb6639145b1fa))
+
+## [1.7.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.0...v1.7.1-dev.1) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **Samsung Capture - Disable share one app toggle:** Fix toggle issues and remove from experimental ([77878e9](https://github.com/darkbyteprojects/darkbyte-patches/commit/77878e9f93d94b27f3e13d927f646657186024a7))
+* **Samsung Capture - Enable non-One UI ROM support:** Fix delete issue in One UI and now this display deleted items in recycle bin ([787a65f](https://github.com/darkbyteprojects/darkbyte-patches/commit/787a65fe82ed2d3b0b50ab8d134eedbc55630ae4))
+
 ## [1.7.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0...v1.7.0) (2026-12-26)
 
 ### ✨ New Features

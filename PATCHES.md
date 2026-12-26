@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.7.0** (`main`) · **15 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.8.0-dev.1** (`dev`) · **16 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -68,7 +68,8 @@
 | Patch | Details |
 |---|---|
 | **Change package name** | Installs next to Samsung's own Samsung Capture on Galaxy phones (One UI Core).<br><sub>Options: Package name</sub> |
-| **Disable share one app toggle (⚠ Experimental)** | Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default. |
+| **Disable share one app toggle** | Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default. |
 | **Enable non-One UI ROM support** | Makes Samsung Capture's screen recorder and editor usable on non-One UI ROMs. |
+| **Enable selfie camera overlay button** | Unlocks the selfie camera button on the screen recording floating toolbar. |
 
 ---

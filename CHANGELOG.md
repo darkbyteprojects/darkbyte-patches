@@ -1,3 +1,9 @@
+## [1.8.0-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.1-dev.1...v1.8.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* **Samsung Capture:** Add `Enable selfie camera overlay button` patch ([fd2ffa5](https://github.com/darkbyteprojects/darkbyte-patches/commit/fd2ffa5d76535f2cfab77872d80fb6639145b1fa))
+
 ## [1.7.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.0...v1.7.1-dev.1) (2026-12-26)
 
 ### 🐛 Bug Fixes

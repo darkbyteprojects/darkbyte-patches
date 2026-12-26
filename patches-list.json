@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0",
+  "version": "1.7.1-dev.1",
   "patches": [
     {
       "name": "Change package name",
@@ -145,7 +145,7 @@
       "options": []
     },
     {
-      "name": "Disable share one app toggle (⚠ Experimental)",
+      "name": "Disable share one app toggle",
       "description": "Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default.",
       "default": true,
       "category": null,

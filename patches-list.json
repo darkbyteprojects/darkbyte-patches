@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0-dev.2",
+  "version": "1.7.0-dev.3",
   "patches": [
     {
       "name": "Change package name",
@@ -19,6 +19,13 @@
           "targets": [
             {
               "version": "6.2.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
+            },
+            {
+              "version": "6.2.44.29",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
@@ -138,6 +145,40 @@
       "options": []
     },
     {
+      "name": "Disable share one app toggle (⚠ Experimental)",
+      "description": "Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.samsung.android.app.smartcapture",
+          "name": "Samsung Capture",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F12828",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.2.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
+            },
+            {
+              "version": "6.2.44.29",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Enable non-One UI ROM support",
       "description": "Makes Samsung Capture's screen recorder and editor usable on non-One UI ROMs.",
       "default": true,
@@ -158,6 +199,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": "needs Android 13 or newer"
+            },
+            {
+              "version": "6.2.44.29",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
             }
           ]
         }
@@ -167,7 +215,7 @@
     {
       "name": "MicroG support",
       "description": "Redirects Google Play Services and Credential Manager to Morphe MicroG (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -218,7 +266,7 @@
     {
       "name": "MicroG support",
       "description": "Redirects Google Play Services and Credential Manager to Morphe MicroG (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {

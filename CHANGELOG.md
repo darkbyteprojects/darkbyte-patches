@@ -1,3 +1,13 @@
+## [1.7.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-26)
+
+### ✨ New Features
+
+* **Samsung Capture:** Add `Disable share one app toggle` experimental patch ([1c3b431](https://github.com/darkbyteprojects/darkbyte-patches/commit/1c3b431ceb31981212d7dd7ff0c30215e9b35da5))
+
+### 🚀 Updated App Support
+
+* **Samsung Capture:** Add support for `6.2.44.29` ([3744d2f](https://github.com/darkbyteprojects/darkbyte-patches/commit/3744d2faffd1eea4773a899f57d87af289449c1c))
+
 ## [1.7.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-25)
 
 ### ✨ New Features

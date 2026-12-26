@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.7.0-dev.2** (`dev`) · **14 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.7.0-dev.3** (`dev`) · **15 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -63,11 +63,12 @@
 
 ## Samsung Capture (com.samsung.android.app.smartcapture)
 
-**Supported versions:** `6.2.12`
+**Supported versions:** `6.2.12` `6.2.44.29`
 
 | Patch | Details |
 |---|---|
 | **Change package name** | Installs next to Samsung's own Samsung Capture on Galaxy phones (One UI Core).<br><sub>Options: Package name</sub> |
+| **Disable share one app toggle (⚠ Experimental)** | Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default. |
 | **Enable non-One UI ROM support** | Makes Samsung Capture's screen recorder and editor usable on non-One UI ROMs. |
 
 ---

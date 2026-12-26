@@ -297,6 +297,12 @@ private val recordingPatch = patch(
                         "$PROJECTION->startRecorderService(Landroid/content/Context;Z)V",
                 "$RECORDER/util/ScreenRecorderUtils;->startRecorderService(Landroid/content/Context;ZZ)V" to
                         "$PROJECTION->startRecorderService(Landroid/content/Context;ZZ)V",
+                "$RECORDER/util/ScreenRecorderUtils;->startRecorderServiceByActivity(Landroid/content/Context;Ljava/lang/String;Landroid/os/UserHandle;)V" to
+                        "$PROJECTION->startRecorderServiceByActivity(Landroid/content/Context;Ljava/lang/String;Landroid/os/UserHandle;)V",
+                "$RECORDER/util/MediaUtil;->deleteFromDB(Landroid/content/Context;Landroid/net/Uri;)I" to
+                        "$EXT/Providers;->deleteMedia(Landroid/content/Context;Landroid/net/Uri;)I",
+                "$APP/baseutil/file/MediaUtils;->moveToBin(Landroid/content/Context;Landroid/net/Uri;)I" to
+                        "$EXT/Providers;->deleteMedia(Landroid/content/Context;Landroid/net/Uri;)I",
                 "Landroid/media/AudioRecord\$Builder;->setAudioSource(I)Landroid/media/AudioRecord\$Builder;" to
                         "$EXT/Audio;->setAudioSource(Landroid/media/AudioRecord\$Builder;I)Landroid/media/AudioRecord\$Builder;",
             ),

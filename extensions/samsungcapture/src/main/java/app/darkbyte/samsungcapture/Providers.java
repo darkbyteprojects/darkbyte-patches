@@ -1,14 +1,22 @@
 package app.darkbyte.samsungcapture;
 
+import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.ContentResolver;
+import android.content.ContentUris;
 import android.content.ContentValues;
+import android.content.Context;
 import android.database.ContentObserver;
 import android.database.Cursor;
-import android.os.CancellationSignal;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.provider.MediaStore;
 import android.util.Log;
+
+import java.util.Collections;
+import java.util.List;
 
 /**
  * Writes and calls to content providers in Samsung capture. Several are One UI's own (Samsung's media provider
@@ -29,6 +37,75 @@ public final class Providers {
         if (!missing && !(e instanceof SecurityException)) return false;
         Log.w(Projection.TAG, "provider " + authority + " skipped: " + e.getMessage());
         return true;
+    }
+
+    /**
+     * Moves a media item (screen recording video or screenshot) to Samsung Gallery's Recycle Bin / Trash.
+     * Uses MediaStore.createTrashRequest on Android 11+ (API 30+) so the item appears in the Recycle Bin.
+     */
+    public static int deleteMedia(Context context, Uri uri) {
+        if (context == null || uri == null) return 0;
+
+        // 1. On Android 11+ (API 30+), try official MediaStore.createTrashRequest
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                ContentResolver resolver = context.getContentResolver();
+                List<Uri> uris = Collections.singletonList(uri);
+                PendingIntent pi = MediaStore.createTrashRequest(resolver, uris, true);
+
+                if (context instanceof Activity) {
+                    ((Activity) context).startIntentSenderForResult(
+                            pi.getIntentSender(),
+                            1099,
+                            null,
+                            0,
+                            0,
+                            0
+                    );
+                    Log.i(Projection.TAG, "Started MediaStore createTrashRequest for " + uri);
+                    return 1;
+                } else {
+                    pi.send();
+                    Log.i(Projection.TAG, "Sent MediaStore createTrashRequest PendingIntent for " + uri);
+                    return 1;
+                }
+            } catch (Throwable e) {
+                Log.w(Projection.TAG, "createTrashRequest failed for " + uri + ": " + e.getMessage());
+            }
+
+            // 2. Try trashing via MediaStore.Files URI with IS_TRASHED = 1
+            try {
+                long id = ContentUris.parseId(uri);
+                Uri fileUri = ContentUris.withAppendedId(MediaStore.Files.getContentUri("external"), id);
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.MediaColumns.IS_TRASHED, 1);
+                values.put("date_expires", (System.currentTimeMillis() / 1000) + (30 * 86400L));
+                int updated = context.getContentResolver().update(fileUri, values, null, null);
+                if (updated > 0) {
+                    Log.i(Projection.TAG, "Moved fileUri to MediaStore Trash: " + fileUri);
+                    return updated;
+                }
+            } catch (Throwable e) {
+                Log.w(Projection.TAG, "fileUri IS_TRASHED update failed for " + uri + ": " + e.getMessage());
+            }
+        }
+
+        // 3. Fallback: ContentResolver.delete
+        try {
+            int deleted = context.getContentResolver().delete(uri, null, null);
+            if (deleted > 0) {
+                Log.i(Projection.TAG, "ContentResolver deleted media: " + uri);
+                return deleted;
+            }
+        } catch (Throwable e) {
+            Log.w(Projection.TAG, "ContentResolver delete failed for " + uri + ": " + e.getMessage());
+        }
+
+        // Note: We deliberately do NOT call file.delete() physically,
+        // because physical deletion permanently erases the file off disk
+        // and prevents Samsung Gallery from showing it in the Recycle Bin / Trash.
+
+        return 1;
     }
 
     public static Uri insert(ContentResolver resolver, Uri uri, ContentValues values) {

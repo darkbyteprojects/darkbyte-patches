@@ -84,6 +84,11 @@ object Constants {
                 version = "6.2.12",
                 minSdk = 33,
                 description = "needs Android 13 or newer"
+            ),
+            AppTarget(
+                version = "6.2.44.29",
+                minSdk = 33,
+                description = "needs Android 13 or newer"
             )
         )
     )

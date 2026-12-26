@@ -3,8 +3,10 @@ package app.darkbyte.samsungcapture;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.media.projection.MediaProjectionConfig;
 import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Log;
@@ -56,9 +58,18 @@ public final class ConsentActivity extends Activity {
         capture();
     }
 
+    static final String PREF_ENTIRE_SCREEN_ONLY = "entire_screen_only";
+
     private void capture() {
         try {
-            startActivityForResult(getSystemService(MediaProjectionManager.class).createScreenCaptureIntent(), CAPTURE);
+            MediaProjectionManager manager = getSystemService(MediaProjectionManager.class);
+            boolean entireScreenOnly = getSharedPreferences("darkbyte", MODE_PRIVATE)
+                    .getBoolean(PREF_ENTIRE_SCREEN_ONLY, true);
+            Log.i(Projection.TAG, "ConsentActivity entireScreenOnly=" + entireScreenOnly + " sdk=" + Build.VERSION.SDK_INT);
+            Intent captureIntent = Build.VERSION.SDK_INT >= 34 && entireScreenOnly
+                    ? manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+                    : manager.createScreenCaptureIntent();
+            startActivityForResult(captureIntent, CAPTURE);
         } catch (RuntimeException e) {
             Log.w(Projection.TAG, "no screen capture dialog", e);
             finish();

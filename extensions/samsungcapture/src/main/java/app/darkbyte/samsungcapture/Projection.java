@@ -73,6 +73,27 @@ public final class Projection {
         context.startActivity(ask);
     }
 
+    public static void startRecorderService(Context context, boolean fromQuickPanel, boolean flag) {
+        startRecorderService(context, fromQuickPanel);
+    }
+
+    /** Keeps ongoing/non-clear flags on rebuilt recorder notifications so shade dismissal doesn't drop them. */
+    public static Notification keepOngoing(Notification notification) {
+        if (notification != null) {
+            notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_NO_CLEAR;
+        }
+        return notification;
+    }
+
+    public static void notifyOngoing(Object manager, int id, Notification notification) {
+        keepOngoing(notification);
+        try {
+            manager.getClass().getMethod("notify", int.class, Notification.class).invoke(manager, id, notification);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            Log.w(TAG, "ongoing notification update failed", e);
+        }
+    }
+
     /**
      * ScreenRecorderService.onStartCommand, first: a start that did not come through the consent screen goes there
      * first. True when the service should do nothing more for this start.

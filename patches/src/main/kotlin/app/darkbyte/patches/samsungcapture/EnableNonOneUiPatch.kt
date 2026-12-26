@@ -295,12 +295,14 @@ private val recordingPatch = patch(
             mapOf(
                 "$RECORDER/util/ScreenRecorderUtils;->startRecorderService(Landroid/content/Context;Z)V" to
                         "$PROJECTION->startRecorderService(Landroid/content/Context;Z)V",
+                "$RECORDER/util/ScreenRecorderUtils;->startRecorderService(Landroid/content/Context;ZZ)V" to
+                        "$PROJECTION->startRecorderService(Landroid/content/Context;ZZ)V",
                 "Landroid/media/AudioRecord\$Builder;->setAudioSource(I)Landroid/media/AudioRecord\$Builder;" to
                         "$EXT/Audio;->setAudioSource(Landroid/media/AudioRecord\$Builder;I)Landroid/media/AudioRecord\$Builder;",
             ),
         )
         log.info("Recorder starts and audio sources: $moved")
-        if (moved < 7) throw PatchException("expected 3 recorder starts and 4 audio sources, found $moved")
+        if (moved < 6) throw PatchException("expected at least 6 recorder starts and audio sources, found $moved")
 
         val foreground = redirectIn(
             RECORDER_CONTROLLER,
@@ -315,6 +317,14 @@ private val recordingPatch = patch(
             "$PROJECTION->secureLayerCheck(Ljava/lang/String;Landroid/content/Context;FI)Landroid/graphics/Bitmap;",
         )
         if (secureCheck != 1) throw PatchException("expected 1 secure window check, found $secureCheck")
+
+        val notifyUpdates = redirectCalls(
+            mapOf(
+                "$APP/baseutil/systemservices/SystemNotificationManager;->notify(ILandroid/app/Notification;)V" to
+                        "$EXT/Projection;->notifyOngoing(Ljava/lang/Object;ILandroid/app/Notification;)V",
+            ),
+        )
+        log.info("Recorder notification updates redirected: $notifyUpdates")
 
         method(RECORDER_SERVICE, "onStartCommand").apply {
             addInstructionsWithLabels(

@@ -1,3 +1,16 @@
+## [1.7.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0...v1.7.0) (2026-12-26)
+
+### ✨ New Features
+
+* **MicroG support:** Add Morphe MicroG as default package name `app.morphe.android.gms` ([01a25d6](https://github.com/darkbyteprojects/darkbyte-patches/commit/01a25d65eb921982e1ae7eb3235b4665cdd82cd0))
+* **Samsung Capture:** Add `Change package name` patch ([d159576](https://github.com/darkbyteprojects/darkbyte-patches/commit/d1595761c000a7ab54b25aaf77d2fd7e587f8461))
+* **Samsung Capture:** Add `Disable share one app toggle` experimental patch ([1c3b431](https://github.com/darkbyteprojects/darkbyte-patches/commit/1c3b431ceb31981212d7dd7ff0c30215e9b35da5))
+* **Samsung Capture:** Add `Enable non-One UI ROM support` patch ([79b2a7c](https://github.com/darkbyteprojects/darkbyte-patches/commit/79b2a7c1b1330f61299a7fc7e20bd3c59feced90))
+
+### 🚀 Updated App Support
+
+* **Samsung Capture:** Add support for `6.2.44.29` ([3744d2f](https://github.com/darkbyteprojects/darkbyte-patches/commit/3744d2faffd1eea4773a899f57d87af289449c1c))
+
 ## [1.7.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-26)
 
 ### ✨ New Features

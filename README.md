@@ -21,7 +21,7 @@ Custom [Morphe](https://morphe.software) patches for unlocking features in Andro
 ### 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.7.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.7.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**15 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.7.0](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.7.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**15 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

@@ -26,7 +26,7 @@ private val selfieCameraLogicPatch = patch(
 
 @Suppress("unused")
 val enableSelfieCameraPatch = patch(
-    name = "Enable selfie camera overlay button",
+    name = "Unlock selfie camera",
     description = "Unlocks the selfie camera button on the screen recording floating toolbar.",
     default = false,
 ) {

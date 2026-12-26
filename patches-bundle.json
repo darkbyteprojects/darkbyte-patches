@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T05:49:30",
-  "description": "## [1.7.0-dev.3](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-26)\n\n### ✨ New Features\n\n* **Samsung Capture:** Add `Disable share one app toggle` experimental patch ([1c3b431](https://github.com/darkbyteprojects/darkbyte-patches/commit/1c3b431ceb31981212d7dd7ff0c30215e9b35da5))\n\n### 🚀 Updated App Support\n\n* **Samsung Capture:** Add support for `6.2.44.29` ([3744d2f](https://github.com/darkbyteprojects/darkbyte-patches/commit/3744d2faffd1eea4773a899f57d87af289449c1c))",
-  "download_url": "https://github.com/darkbyteprojects/darkbyte-patches/releases/download/v1.7.0-dev.3/patches-1.7.0-dev.3.mpp",
+  "created_at": "2026-12-26T05:59:36",
+  "description": "## [1.7.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0...v1.7.0) (2026-12-26)\n\n### ✨ New Features\n\n* **MicroG support:** Add Morphe MicroG as default package name `app.morphe.android.gms` ([01a25d6](https://github.com/darkbyteprojects/darkbyte-patches/commit/01a25d65eb921982e1ae7eb3235b4665cdd82cd0))\n* **Samsung Capture:** Add `Change package name` patch ([d159576](https://github.com/darkbyteprojects/darkbyte-patches/commit/d1595761c000a7ab54b25aaf77d2fd7e587f8461))\n* **Samsung Capture:** Add `Disable share one app toggle` experimental patch ([1c3b431](https://github.com/darkbyteprojects/darkbyte-patches/commit/1c3b431ceb31981212d7dd7ff0c30215e9b35da5))\n* **Samsung Capture:** Add `Enable non-One UI ROM support` patch ([79b2a7c](https://github.com/darkbyteprojects/darkbyte-patches/commit/79b2a7c1b1330f61299a7fc7e20bd3c59feced90))\n\n### 🚀 Updated App Support\n\n* **Samsung Capture:** Add support for `6.2.44.29` ([3744d2f](https://github.com/darkbyteprojects/darkbyte-patches/commit/3744d2faffd1eea4773a899f57d87af289449c1c))",
+  "download_url": "https://github.com/darkbyteprojects/darkbyte-patches/releases/download/v1.7.0/patches-1.7.0.mpp",
   "signature_download_url": "",
-  "version": "1.7.0-dev.3"
+  "version": "1.7.0"
 }

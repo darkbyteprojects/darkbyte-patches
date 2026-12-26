@@ -3,7 +3,6 @@ package app.darkbyte.samsungcapture;
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.content.ContentResolver;
-import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.ContentObserver;
@@ -40,16 +39,17 @@ public final class Providers {
     }
 
     /**
-     * Moves a media item (screen recording video or screenshot) to Samsung Gallery's Recycle Bin / Trash.
-     * Uses MediaStore.createTrashRequest on Android 11+ (API 30+) so the item appears in the Recycle Bin.
+     * Trashes a media item (screen recording video or screenshot) using standard MediaStore.createTrashRequest on Android 11+
+     * so that system permission dialog appears, respecting Allow/Deny, and placing the item in Samsung Gallery's Recycle Bin when allowed.
      */
     public static int deleteMedia(Context context, Uri uri) {
         if (context == null || uri == null) return 0;
+        Context app = context.getApplicationContext() != null ? context.getApplicationContext() : context;
 
-        // 1. On Android 11+ (API 30+), try official MediaStore.createTrashRequest
+        // On Android 11+ (API 30+), use standard MediaStore.createTrashRequest
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             try {
-                ContentResolver resolver = context.getContentResolver();
+                ContentResolver resolver = app.getContentResolver();
                 List<Uri> uris = Collections.singletonList(uri);
                 PendingIntent pi = MediaStore.createTrashRequest(resolver, uris, true);
 
@@ -72,40 +72,15 @@ public final class Providers {
             } catch (Throwable e) {
                 Log.w(Projection.TAG, "createTrashRequest failed for " + uri + ": " + e.getMessage());
             }
-
-            // 2. Try trashing via MediaStore.Files URI with IS_TRASHED = 1
-            try {
-                long id = ContentUris.parseId(uri);
-                Uri fileUri = ContentUris.withAppendedId(MediaStore.Files.getContentUri("external"), id);
-                ContentValues values = new ContentValues();
-                values.put(MediaStore.MediaColumns.IS_TRASHED, 1);
-                values.put("date_expires", (System.currentTimeMillis() / 1000) + (30 * 86400L));
-                int updated = context.getContentResolver().update(fileUri, values, null, null);
-                if (updated > 0) {
-                    Log.i(Projection.TAG, "Moved fileUri to MediaStore Trash: " + fileUri);
-                    return updated;
-                }
-            } catch (Throwable e) {
-                Log.w(Projection.TAG, "fileUri IS_TRASHED update failed for " + uri + ": " + e.getMessage());
-            }
         }
 
-        // 3. Fallback: ContentResolver.delete
+        // Fallback for older Android versions
         try {
-            int deleted = context.getContentResolver().delete(uri, null, null);
-            if (deleted > 0) {
-                Log.i(Projection.TAG, "ContentResolver deleted media: " + uri);
-                return deleted;
-            }
+            return app.getContentResolver().delete(uri, null, null);
         } catch (Throwable e) {
             Log.w(Projection.TAG, "ContentResolver delete failed for " + uri + ": " + e.getMessage());
+            return 0;
         }
-
-        // Note: We deliberately do NOT call file.delete() physically,
-        // because physical deletion permanently erases the file off disk
-        // and prevents Samsung Gallery from showing it in the Recycle Bin / Trash.
-
-        return 1;
     }
 
     public static Uri insert(ContentResolver resolver, Uri uri, ContentValues values) {

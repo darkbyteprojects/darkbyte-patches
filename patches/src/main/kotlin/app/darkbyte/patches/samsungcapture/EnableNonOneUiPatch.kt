@@ -409,6 +409,7 @@ private val windowsPatch = patch(
         }
 
         val viewManager = "Landroid/view/ViewManager;"
+        val windowManager = "Landroid/view/WindowManager;"
         val layoutShape = "(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V"
         val windowOwners = mapOf(
             "$RECORDER/view/FloatingButtonView" to "addFittedView",
@@ -423,10 +424,13 @@ private val windowsPatch = patch(
             classDefForEach { if (it.type == "$owner;" || it.type.startsWith("$owner\$")) types += it.type }
             if (types.isEmpty()) throw PatchException("$owner not found")
             for (type in types) {
-                mapOf(
+                listOf(
                     add to ("$viewManager->addView$layoutShape" to "$EXT/Windows;->$add($viewManager${layoutShape.substring(1)}"),
+                    add to ("$windowManager->addView$layoutShape" to "$EXT/Windows;->$add($windowManager${layoutShape.substring(1)}"),
                     "update" to ("$viewManager->updateViewLayout$layoutShape" to "$EXT/Windows;->updateViewLayout($viewManager${layoutShape.substring(1)}"),
+                    "update" to ("$windowManager->updateViewLayout$layoutShape" to "$EXT/Windows;->updateViewLayout($windowManager${layoutShape.substring(1)}"),
                     "remove" to ("$viewManager->removeView(Landroid/view/View;)V" to "$EXT/Windows;->removeView(${viewManager}Landroid/view/View;)V"),
+                    "remove" to ("$windowManager->removeView(Landroid/view/View;)V" to "$EXT/Windows;->removeView(${windowManager}Landroid/view/View;)V"),
                     "removeNow" to ("Landroid/view/WindowManager;->removeViewImmediate(Landroid/view/View;)V" to
                             "$EXT/Windows;->removeViewImmediate(Landroid/view/WindowManager;Landroid/view/View;)V"),
                 ).forEach { (kind, call) -> windowCalls[kind] = (windowCalls[kind] ?: 0) + redirectIn(type, call.first, call.second) }

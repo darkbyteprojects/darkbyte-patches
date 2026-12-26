@@ -63,8 +63,7 @@ public final class ConsentActivity extends Activity {
     private void capture() {
         try {
             MediaProjectionManager manager = getSystemService(MediaProjectionManager.class);
-            boolean entireScreenOnly = getSharedPreferences("darkbyte", MODE_PRIVATE)
-                    .getBoolean(PREF_ENTIRE_SCREEN_ONLY, true);
+            boolean entireScreenOnly = EntireScreenOnly.isEntireScreenOnly(this);
             Log.i(Projection.TAG, "ConsentActivity entireScreenOnly=" + entireScreenOnly + " sdk=" + Build.VERSION.SDK_INT);
             Intent captureIntent = Build.VERSION.SDK_INT >= 34 && entireScreenOnly
                     ? manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())

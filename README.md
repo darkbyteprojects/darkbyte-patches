@@ -21,12 +21,12 @@ Custom [Morphe](https://morphe.software) patches for unlocking features in Andro
 ### 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.8.0](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.8.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**16 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.8.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.8.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**16 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**CREX**](PATCHES.md#crex-incricketexchangeappcricketexchange) | 2 | `26.12.05` | [`in.cricketexchange.app.cricketexchange`](https://play.google.com/store/apps/details?id=in.cricketexchange.app.cricketexchange) |
-| 2 | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar-comaktadainikbhaskaractivity) | 3 | `17.4.0` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
+| 2 | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar-comaktadainikbhaskaractivity) | 3 | `17.4.0`, `17.5.0` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
 | 3 | [**Divya Bhaskar**](PATCHES.md#divya-bhaskar-comaktadivyabhaskaractivity) | 4 | `17.4.0` | [`com.ak.ta.divya.bhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.divya.bhaskar.activity) |
 | 4 | [**HabitKit**](PATCHES.md#habitkit-comroehlhabitkit) | 2 | `1.19.5` | [`com.roehl.habitkit`](https://play.google.com/store/apps/details?id=com.roehl.habitkit) |
 | 5 | [**Hindu Calendar**](PATCHES.md#hindu-calendar-comalokmandavganehinducalendar) | 1 | `9.4.0` | [`com.alokmandavgane.hinducalendar`](https://play.google.com/store/apps/details?id=com.alokmandavgane.hinducalendar) |

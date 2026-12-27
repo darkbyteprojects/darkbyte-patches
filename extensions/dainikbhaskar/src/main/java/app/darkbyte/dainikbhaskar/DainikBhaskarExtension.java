@@ -249,15 +249,73 @@ public final class DainikBhaskarExtension {
         });
     }
 
+    public static void handleLoginFlowCancellation(Object fragmentObj) {
+        if (fragmentObj == null) return;
+        try {
+            Method iMethod = null;
+            Class<?> cls = fragmentObj.getClass();
+            while (cls != null && cls != Object.class) {
+                try {
+                    iMethod = cls.getDeclaredMethod("i");
+                    break;
+                } catch (NoSuchMethodException e) {
+                    cls = cls.getSuperclass();
+                }
+            }
+            if (iMethod != null) {
+                iMethod.setAccessible(true);
+                Object flowController = iMethod.invoke(fragmentObj);
+                if (flowController != null) {
+                    Method aMethod = null;
+                    Class<?> fcCls = flowController.getClass();
+                    while (fcCls != null && fcCls != Object.class) {
+                        for (Method m : fcCls.getDeclaredMethods()) {
+                            if (m.getParameterTypes().length == 1 && m.getParameterTypes()[0] == boolean.class) {
+                                aMethod = m;
+                                break;
+                            }
+                        }
+                        if (aMethod != null) break;
+                        fcCls = fcCls.getSuperclass();
+                    }
+                    if (aMethod != null) {
+                        aMethod.setAccessible(true);
+                        aMethod.invoke(flowController, false);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void dismissSubscriptionFragment(Object fragmentObj) {
+        if (fragmentObj == null) return;
+        try {
+            Method getActivity = fragmentObj.getClass().getMethod("requireActivity");
+            getActivity.setAccessible(true);
+            Object activity = getActivity.invoke(fragmentObj);
+            if (activity instanceof android.app.Activity) {
+                ((android.app.Activity) activity).finish();
+                return;
+            }
+        } catch (Throwable ignored) {}
+        try {
+            Method getParentMgr = fragmentObj.getClass().getMethod("getParentFragmentManager");
+            getParentMgr.setAccessible(true);
+            Object fm = getParentMgr.invoke(fragmentObj);
+            Method popBackStack = fm.getClass().getMethod("popBackStack");
+            popBackStack.invoke(fm);
+        } catch (Throwable ignored) {}
+    }
+
     public static void onSubscriptionFragmentReady(Object fragment) {
         if (fragment == null) return;
         try {
             Method getVm = fragment.getClass().getMethod("j");
             getVm.setAccessible(true);
             final Object vm = getVm.invoke(fragment);
-            if (vm != null && "xxb".equals(vm.getClass().getName())) {
+            if (vm != null) {
                 subscriptionViewModelRef = new WeakReference<>(vm);
-                pushActiveSubscriptionToViewModel(vm, null);
             }
         } catch (Throwable ignored) {
         }
@@ -649,157 +707,66 @@ public final class DainikBhaskarExtension {
         });
     }
 
-    public static boolean forceActivePremiumState(Object emitterObj, Object emittedObj) {
-        if (emitterObj == null) return false;
+    public static void forceActivePremiumState(Object emitterObj, Object emittedObj) {
+        if (emittedObj == null) return;
         try {
-            Object branchId = getObjectField(emitterObj, "a");
-            if (!(branchId instanceof Integer) || ((Integer) branchId) != 13) {
-                return false;
-            }
-            Object target = getObjectField(emitterObj, "b");
-            if (target == null || !"xxb".equals(target.getClass().getName())) {
-                target = subscriptionViewModelRef != null ? subscriptionViewModelRef.get() : null;
-            }
-            if (target == null || !"xxb".equals(target.getClass().getName())) {
-                return false;
-            }
-            subscriptionViewModelRef = new WeakReference<>(target);
-            pushActiveSubscriptionToViewModel(target, emittedObj);
-            return true;
-        } catch (Throwable ignored) {
-            return false;
-        }
-    }
-
-    private static void pushActiveSubscriptionToViewModel(Object target, Object emittedObj) {
-        try {
-            if (target == null || !"xxb".equals(target.getClass().getName())) return;
-            Object liveDataObj = getObjectField(target, "g");
-            if (liveDataObj == null) return;
-
-            Class<?> subDataCls = Class.forName("com.dainikbhaskar.libraries.subscriptioncommons.data.repository.SubscriptionData");
-            Class<?> configEntityCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscriptionConfigEntity");
-            Class<?> userConfigCls = Class.forName("com.dainikbhaskar.libraries.appcoredatabase.subscriptioncommons.SubscribedUserConfigEntity");
-            Class<?> kubCls = Class.forName("uxb");
-            Class<?> hw3Cls = Class.forName("jx3");
-
-            java.util.List<String> features = new java.util.ArrayList<String>();
-            features.add("Complete Ad-Free News & E-Paper Access");
-            features.add("Full HD Video & Exclusive Stories");
-            features.add("Priority Member Benefits");
-
-            java.lang.reflect.Constructor<?> userCfgCtor = userConfigCls.getDeclaredConstructor(
-                    String.class,
-                    String.class,
-                    String.class,
-                    String.class,
-                    String.class,
-                    java.util.List.class
-            );
-            userCfgCtor.setAccessible(true);
-            Object activeUserCfg = userCfgCtor.newInstance(
-                    "Dainik Bhaskar Premium",
-                    "Active Subscription",
-                    "Dainik Bhaskar Premium",
-                    "Active Subscription",
-                    "Your premium benefits are active",
-                    features
-            );
-
-            Object existingSubData = null;
-            if (emittedObj != null) {
-                Object innerVal = getObjectField(emittedObj, "a");
-                if (innerVal != null && subDataCls.isInstance(innerVal)) {
-                    existingSubData = innerVal;
-                } else if (subDataCls.isInstance(emittedObj)) {
-                    existingSubData = emittedObj;
-                }
-            }
-
-            Object subDataObj;
-            if (existingSubData != null) {
-                subDataObj = existingSubData;
-                Object existingCfg = getObjectField(subDataObj, "b");
-                if (existingCfg != null && configEntityCls.isInstance(existingCfg)) {
-                    setObjectField(existingCfg, "d", activeUserCfg);
-                } else {
-                    Object newCfg = createDefaultSubscriptionConfig(configEntityCls, activeUserCfg);
-                    if (newCfg != null) {
-                        setObjectField(subDataObj, "b", newCfg);
-                    }
-                }
-            } else {
-                Object newCfg = createDefaultSubscriptionConfig(configEntityCls, activeUserCfg);
-                subDataObj = createSubscriptionDataWithConfig(subDataCls, newCfg);
-                if (subDataObj == null) return;
-            }
-
-            java.lang.reflect.Constructor<?> kubCtor = kubCls.getDeclaredConstructor(subDataCls);
-            kubCtor.setAccessible(true);
-            Object kubState = kubCtor.newInstance(subDataObj);
-
-            java.lang.reflect.Constructor<?> hw3Ctor = hw3Cls.getDeclaredConstructor(Object.class);
-            hw3Ctor.setAccessible(true);
-            final Object eventWrapper = hw3Ctor.newInstance(kubState);
-
-            final Method postMethod = liveDataObj.getClass().getMethod("k", Object.class);
-            final Object liveDataTarget = liveDataObj;
-
-            MAIN_HANDLER.post(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        postMethod.invoke(liveDataTarget, eventWrapper);
-                    } catch (Throwable ignored) {
-                    }
-                }
-            });
+            makeAllBooleansTrue(emittedObj);
+            makeAllStringsActive(emittedObj);
         } catch (Throwable ignored) {
         }
     }
 
-    private static Object createDefaultSubscriptionConfig(Class<?> configEntityCls, Object activeUserCfg) {
-        try {
-            for (java.lang.reflect.Constructor<?> ctor : configEntityCls.getDeclaredConstructors()) {
-                Class<?>[] params = ctor.getParameterTypes();
-                if (params.length == 4 && activeUserCfg != null && params[3].isAssignableFrom(activeUserCfg.getClass())) {
-                    ctor.setAccessible(true);
-                    return ctor.newInstance(null, null, null, activeUserCfg);
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-        return null;
-    }
-
-    private static Object createSubscriptionDataWithConfig(Class<?> subDataCls, Object cfgObj) {
-        try {
-            for (java.lang.reflect.Constructor<?> ctor : subDataCls.getDeclaredConstructors()) {
-                Class<?>[] params = ctor.getParameterTypes();
-                if (params.length == 2 && cfgObj != null && params[1].isAssignableFrom(cfgObj.getClass())) {
-                    ctor.setAccessible(true);
-                    return ctor.newInstance(null, cfgObj);
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-        return null;
-    }
-
-    private static void setObjectField(Object obj, String fieldName, Object value) {
+    private static void makeAllBooleansTrue(Object obj) {
         if (obj == null) return;
         Class<?> cls = obj.getClass();
-        while (cls != null && cls != Object.class) {
-            try {
-                Field f = cls.getDeclaredField(fieldName);
-                f.setAccessible(true);
-                f.set(obj, value);
-                return;
-            } catch (NoSuchFieldException ignored) {
-                cls = cls.getSuperclass();
-            } catch (Throwable ignored) {
-                return;
+        while (cls != null && cls != Object.class && !cls.getName().startsWith("android.") && !cls.getName().startsWith("java.")) {
+            for (Field f : cls.getDeclaredFields()) {
+                try {
+                    f.setAccessible(true);
+                    Class<?> type = f.getType();
+                    if (type == boolean.class || type == Boolean.class) {
+                        String name = f.getName().toLowerCase();
+                        // Do not touch error/retry/loading flags to prevent UI bugs
+                        if (!name.contains("retry") && !name.contains("error") && !name.contains("fail") && !name.contains("empty") && !name.contains("loading")) {
+                            f.set(obj, true);
+                        }
+                    } else if (!type.isPrimitive() && !type.getName().startsWith("java.") && !type.getName().startsWith("kotlin.")) {
+                        Object nested = f.get(obj);
+                        if (nested != null) {
+                            makeAllBooleansTrue(nested);
+                        }
+                    }
+                } catch (Throwable ignored) {}
             }
+            cls = cls.getSuperclass();
+        }
+    }
+
+    private static void makeAllStringsActive(Object obj) {
+        if (obj == null) return;
+        Class<?> cls = obj.getClass();
+        while (cls != null && cls != Object.class && !cls.getName().startsWith("android.") && !cls.getName().startsWith("java.")) {
+            for (Field f : cls.getDeclaredFields()) {
+                try {
+                    f.setAccessible(true);
+                    Class<?> type = f.getType();
+                    if (type == String.class) {
+                        String val = (String) f.get(obj);
+                        if (val != null) {
+                            String lower = val.toLowerCase();
+                            if (lower.contains("expire") || lower.contains("inactive") || lower.contains("free") || lower.contains("false") || lower.contains("none") || lower.contains("lock")) {
+                                f.set(obj, "ACTIVE");
+                            }
+                        }
+                    } else if (!type.isPrimitive() && !type.getName().startsWith("java.") && !type.getName().startsWith("kotlin.")) {
+                        Object nested = f.get(obj);
+                        if (nested != null) {
+                            makeAllStringsActive(nested);
+                        }
+                    }
+                } catch (Throwable ignored) {}
+            }
+            cls = cls.getSuperclass();
         }
     }
 }

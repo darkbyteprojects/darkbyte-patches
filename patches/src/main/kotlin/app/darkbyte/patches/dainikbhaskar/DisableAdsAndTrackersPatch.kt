@@ -3,6 +3,9 @@ package app.darkbyte.patches.dainikbhaskar
 import app.darkbyte.patches.shared.Constants.DAINIKBHASKAR_COMPATIBILITY
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private val disableBhaskarServerTrackingPatch = patch {
     execute {
@@ -18,11 +21,16 @@ private val disableBhaskarServerTrackingPatch = patch {
                 return-void
             """
         )
-        NonDbTrackingFetchFingerprint.method.addInstructions(
+        val nonDbMethod = NonDbTrackingFetchFingerprint.method
+        val resultSuccessType = nonDbMethod.implementation!!.instructions
+            .lastOrNull { it.opcode == Opcode.NEW_INSTANCE }
+            ?.let { ((it as ReferenceInstruction).reference as TypeReference).type }
+            ?: error("Could not resolve Result.Success class in NonDBSampleApisTrackingWorker.executeWork")
+        nonDbMethod.addInstructions(
             0,
             """
-                new-instance v0, Lsw6;
-                invoke-direct {v0}, Lsw6;-><init>()V
+                new-instance v0, $resultSuccessType
+                invoke-direct {v0}, $resultSuccessType-><init>()V
                 return-object v0
             """
         )

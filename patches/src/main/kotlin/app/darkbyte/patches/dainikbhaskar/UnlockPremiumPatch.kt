@@ -19,12 +19,15 @@ private val dismissMediaPreviewNudgeAndVideoGatePatch = patch {
                 return-void
             """
         )
-        VideoViewHolderShowSubscriptionFingerprint.method.addInstructions(
-            0,
-            """
-                return-void
-            """
-        )
+        try {
+            VideoViewHolderShowSubscriptionFingerprint.method.addInstructions(
+                0,
+                """
+                    return-void
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
     }
 }
 
@@ -65,40 +68,55 @@ private val spoofSubsDataDtoPatch = patch {
 
 private val unlockEpaperSubPatch = patch {
     execute {
-        EpaperEditionFetchConstructorFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 p4, 0x0
-            """
-        )
-        EpaperResponseModelConstructorFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 p1, 0x0
-                const/4 p4, 0x0
-            """
-        )
-        EpaperSubsIntroFragmentFingerprint.method.addInstructions(
-            0,
-            """
-                const-string v0, "subscription_expire_open_epaper"
-                invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionIntroFragment;->i(Ljava/lang/String;)V
-            """
-        )
-        EpaperSubsExpireFragmentFingerprint.method.addInstructions(
-            0,
-            """
-                const-string v0, "subscription_expire_open_epaper"
-                invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionExpireFragment;->i(Ljava/lang/String;)V
-            """
-        )
-        EpaperDetailSubsIntroFragmentFingerprint.method.addInstructions(
-            0,
-            """
-                const-string v0, "subscription_expire_open_epaper"
-                invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperDetailSubscriptionIntroFragment;->i(Ljava/lang/String;)V
-            """
-        )
+        try {
+            EpaperEditionFetchConstructorFingerprint.method.addInstructions(
+                0,
+                """
+                    const/4 p4, 0x0
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
+        try {
+            EpaperResponseModelConstructorFingerprint.method.addInstructions(
+                0,
+                """
+                    const/4 p1, 0x0
+                    const/4 p4, 0x0
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
+        try {
+            EpaperSubsIntroFragmentFingerprint.method.addInstructions(
+                0,
+                """
+                    const-string v0, "subscription_expire_open_epaper"
+                    invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionIntroFragment;->i(Ljava/lang/String;)V
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
+        try {
+            EpaperSubsExpireFragmentFingerprint.method.addInstructions(
+                0,
+                """
+                    const-string v0, "subscription_expire_open_epaper"
+                    invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperSubscriptionExpireFragment;->i(Ljava/lang/String;)V
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
+        try {
+            EpaperDetailSubsIntroFragmentFingerprint.method.addInstructions(
+                0,
+                """
+                    const-string v0, "subscription_expire_open_epaper"
+                    invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperDetailSubscriptionIntroFragment;->i(Ljava/lang/String;)V
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
     }
 }
 
@@ -134,52 +152,59 @@ private val bypassNewsDetailLockPatch = patch {
 
 private val newsDetailApiVersionPatch = patch {
     execute {
-        val remoteMethod = NewsDetailRemoteGetNewsDetailFingerprint.method
-        val remoteInsns = remoteMethod.implementation!!.instructions
+        try {
+            val remoteMethod = NewsDetailRemoteGetNewsDetailFingerprint.method
+            val remoteInsns = remoteMethod.implementation!!.instructions
 
-        for ((index, insn) in remoteInsns.withIndex()) {
-            if (insn.opcode == Opcode.CONST_STRING && insn is OneRegisterInstruction) {
-                val ref = (insn as ReferenceInstruction).reference
-                if (ref is StringReference && (ref.string == "2.0" || ref.string == "1.0")) {
-                    val reg = insn.registerA
-                    remoteMethod.replaceInstruction(
-                        index,
-                        "invoke-static {}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->getApiVersion()Ljava/lang/String;"
-                    )
-                    remoteMethod.addInstructions(
-                        index + 1,
-                        """
-                            move-result-object v$reg
-                        """
-                    )
-                    break
+            for ((index, insn) in remoteInsns.withIndex()) {
+                if (insn.opcode == Opcode.CONST_STRING && insn is OneRegisterInstruction) {
+                    val ref = (insn as ReferenceInstruction).reference
+                    if (ref is StringReference && (ref.string == "2.0" || ref.string == "1.0")) {
+                        val reg = insn.registerA
+                        remoteMethod.replaceInstruction(
+                            index,
+                            "invoke-static {}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->getApiVersion()Ljava/lang/String;"
+                        )
+                        remoteMethod.addInstructions(
+                            index + 1,
+                            """
+                                move-result-object v$reg
+                            """
+                        )
+                        break
+                    }
                 }
             }
+        } catch (ignored: Throwable) {
         }
     }
 }
 
 private val injectApiToolbarButtonPatch = patch {
     execute {
-        val setupMethod = NewsDetailSetupToolbarFingerprint.method
-        val setupInsns = setupMethod.implementation!!.instructions
-        val returnIndex = setupInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
-        if (returnIndex >= 0) {
-            setupMethod.addInstructions(
-                returnIndex,
+        try {
+            val setupMethod = NewsDetailSetupToolbarFingerprint.method
+
+            val setupInsns = setupMethod.implementation!!.instructions
+            val returnIndex = setupInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+            if (returnIndex >= 0) {
+                setupMethod.addInstructions(
+                    returnIndex,
+                    """
+                        invoke-static {p0, p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->onToolbarReady(Ljava/lang/Object;Ljava/lang/Object;)V
+                    """
+                )
+            }
+
+            UpdateOptionMenuShareNudgeStateFingerprint.method.addInstructions(
+                0,
                 """
-                    invoke-static {p0, p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->onToolbarReady(Ljava/lang/Object;Ljava/lang/Object;)V
+                    invoke-static {p0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->setFragmentRef(Ljava/lang/Object;)V
+                    invoke-static {p2}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->injectApiToggleButton(Ljava/lang/Object;)V
                 """
             )
+        } catch (ignored: Throwable) {
         }
-
-        UpdateOptionMenuShareNudgeStateFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static {p0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->setFragmentRef(Ljava/lang/Object;)V
-                invoke-static {p2}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->injectApiToggleButton(Ljava/lang/Object;)V
-            """
-        )
     }
 }
 
@@ -193,6 +218,7 @@ private val newsDetailAutoRetryPatch = patch {
         )
 
         val dtoCtor = NewsDetailDtoSerializationConstructorFingerprint.method
+
         val ctorInsns = dtoCtor.implementation!!.instructions
         for (index in ctorInsns.indices.reversed()) {
             if (ctorInsns[index].opcode == Opcode.RETURN_VOID) {
@@ -202,6 +228,7 @@ private val newsDetailAutoRetryPatch = patch {
                         invoke-static/range {p0 .. p0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->onNewsDetailDtoParsed(Ljava/lang/Object;)V
                     """
                 )
+                break
             }
         }
     }
@@ -216,19 +243,15 @@ private val forceActivePremiumStatusUiPatch = patch {
             """
         )
 
-        val method = SubscriptionStatusEmitFingerprint.method
-        method.addInstructions(
-            0,
-            """
-                invoke-static/range {p0 .. p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)Z
-                move-result v0
-                if-eqz v0, :cond_allow_emit
-                sget-object v0, Lewc;->a:Lewc;
-                return-object v0
-                :cond_allow_emit
-                nop
-            """
-        )
+        try {
+            SubscriptionStatusEmitFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static/range {p0 .. p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)V
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
     }
 }
 
@@ -248,7 +271,7 @@ private val restrictLoginToEpaperAndProfilePatch = patch {
             )
         }
 
-        // 2. In LoginFlowControllerFragment.onViewCreated, if source is not allowed, complete flow via Lg37.a(Z)
+        // 2. In LoginFlowControllerFragment.onViewCreated, if source is not allowed, complete flow via reflection helper
         val onViewCreatedMethod = LoginFlowControllerOnViewCreatedFingerprint.method
         val viewCreatedInsns = onViewCreatedMethod.implementation!!.instructions
         val viewCreatedReturnIdx = viewCreatedInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
@@ -259,10 +282,7 @@ private val restrictLoginToEpaperAndProfilePatch = patch {
                     invoke-static {}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->isCurrentLoginSourceAllowed()Z
                     move-result v0
                     if-nez v0, :cond_allow_flow_controller
-                    invoke-virtual {p0}, Lcom/dainikbhaskar/loginprofilepreferences/ui/LoginFlowControllerFragment;->i()Lu57;
-                    move-result-object v0
-                    const/4 v1, 0x0
-                    invoke-virtual {v0, v1}, Lu57;->a(Z)V
+                    invoke-static {p0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->handleLoginFlowCancellation(Ljava/lang/Object;)V
                     :cond_allow_flow_controller
                     nop
                 """

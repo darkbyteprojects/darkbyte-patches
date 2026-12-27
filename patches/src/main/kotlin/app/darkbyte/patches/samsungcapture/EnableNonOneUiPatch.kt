@@ -31,8 +31,11 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
@@ -297,6 +300,12 @@ private val recordingPatch = patch(
                         "$PROJECTION->startRecorderService(Landroid/content/Context;Z)V",
                 "$RECORDER/util/ScreenRecorderUtils;->startRecorderService(Landroid/content/Context;ZZ)V" to
                         "$PROJECTION->startRecorderService(Landroid/content/Context;ZZ)V",
+                "$RECORDER/util/ScreenRecorderUtils;->startRecorderServiceByActivity(Landroid/content/Context;Ljava/lang/String;Landroid/os/UserHandle;)V" to
+                        "$PROJECTION->startRecorderServiceByActivity(Landroid/content/Context;Ljava/lang/String;Landroid/os/UserHandle;)V",
+                "$RECORDER/util/MediaUtil;->deleteFromDB(Landroid/content/Context;Landroid/net/Uri;)I" to
+                        "$EXT/Providers;->deleteMedia(Landroid/content/Context;Landroid/net/Uri;)I",
+                "$APP/baseutil/file/MediaUtils;->moveToBin(Landroid/content/Context;Landroid/net/Uri;)I" to
+                        "$EXT/Providers;->deleteMedia(Landroid/content/Context;Landroid/net/Uri;)I",
                 "Landroid/media/AudioRecord\$Builder;->setAudioSource(I)Landroid/media/AudioRecord\$Builder;" to
                         "$EXT/Audio;->setAudioSource(Landroid/media/AudioRecord\$Builder;I)Landroid/media/AudioRecord\$Builder;",
             ),
@@ -392,6 +401,42 @@ private val windowsPatch = patch(
         ) {
             throw PatchException("FloatingButtonView no longer has its toolbar window fields")
         }
+        // In v6.2.12, FloatingButtonView creates mButtonParams with MATCH_PARENT (-1) height, causing its
+        // full-screen overlay (alpha 0.79) to overlap the full-screen selfie camera overlay (alpha 0.79).
+        // Combined opacity 1 - (1 - 0.79)^2 = 0.956 exceeds Android 12+'s 0.80 untrusted touch limit and
+        // blocks all touches behind the layers. v6.2.44.29 already uses WRAP_CONTENT (-2), so only patch -1.
+        for (m in toolbarClass.methods) {
+            val impl = m.implementation ?: continue
+            val instructions = impl.instructions.toList()
+            val putIndex = instructions.indexOfFirst { insn ->
+                insn.opcode == Opcode.IPUT_OBJECT &&
+                    ((insn as? ReferenceInstruction)?.reference as? FieldReference)?.let {
+                        it.definingClass == toolbarClass.type && it.name == "mButtonParams"
+                    } == true
+            }
+            if (putIndex < 0) continue
+            val initIndex = (putIndex - 1 downTo maxOf(0, putIndex - 10)).firstOrNull { i ->
+                val ref = (instructions[i] as? ReferenceInstruction)?.reference as? MethodReference
+                ref?.definingClass == "Landroid/view/WindowManager\$LayoutParams;" &&
+                    ref.name == "<init>" &&
+                    ref.parameterTypes.map(CharSequence::toString) == listOf("I", "I", "I", "I", "I")
+            } ?: continue
+            val initInsn = instructions[initIndex]
+            val heightReg = when (initInsn) {
+                is RegisterRangeInstruction -> initInsn.startRegister + 2
+                is FiveRegisterInstruction -> initInsn.registerE
+                else -> continue
+            }
+            val constIndex = (initIndex - 1 downTo maxOf(0, initIndex - 10)).firstOrNull { i ->
+                val insn = instructions[i]
+                insn is OneRegisterInstruction && insn is NarrowLiteralInstruction && insn.registerA == heightReg
+            } ?: continue
+            val constInsn = instructions[constIndex] as NarrowLiteralInstruction
+            if (constInsn.narrowLiteral == -1) {
+                m.replaceInstruction(constIndex, "const/4 v$heightReg, -0x2")
+                log.info("Patched FloatingButtonView.mButtonParams height from MATCH_PARENT to WRAP_CONTENT in ${m.name}")
+            }
+        }
         method("$RECORDER/view/AnnotationView;", "show") { it.parameterTypes.isEmpty() }.apply {
             val instructions = implementation!!.instructions.toList()
             val add = instructions.indexOfLast {
@@ -403,6 +448,7 @@ private val windowsPatch = patch(
         }
 
         val viewManager = "Landroid/view/ViewManager;"
+        val windowManager = "Landroid/view/WindowManager;"
         val layoutShape = "(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V"
         val windowOwners = mapOf(
             "$RECORDER/view/FloatingButtonView" to "addFittedView",
@@ -417,10 +463,13 @@ private val windowsPatch = patch(
             classDefForEach { if (it.type == "$owner;" || it.type.startsWith("$owner\$")) types += it.type }
             if (types.isEmpty()) throw PatchException("$owner not found")
             for (type in types) {
-                mapOf(
+                listOf(
                     add to ("$viewManager->addView$layoutShape" to "$EXT/Windows;->$add($viewManager${layoutShape.substring(1)}"),
+                    add to ("$windowManager->addView$layoutShape" to "$EXT/Windows;->$add($windowManager${layoutShape.substring(1)}"),
                     "update" to ("$viewManager->updateViewLayout$layoutShape" to "$EXT/Windows;->updateViewLayout($viewManager${layoutShape.substring(1)}"),
+                    "update" to ("$windowManager->updateViewLayout$layoutShape" to "$EXT/Windows;->updateViewLayout($windowManager${layoutShape.substring(1)}"),
                     "remove" to ("$viewManager->removeView(Landroid/view/View;)V" to "$EXT/Windows;->removeView(${viewManager}Landroid/view/View;)V"),
+                    "remove" to ("$windowManager->removeView(Landroid/view/View;)V" to "$EXT/Windows;->removeView(${windowManager}Landroid/view/View;)V"),
                     "removeNow" to ("Landroid/view/WindowManager;->removeViewImmediate(Landroid/view/View;)V" to
                             "$EXT/Windows;->removeViewImmediate(Landroid/view/WindowManager;Landroid/view/View;)V"),
                 ).forEach { (kind, call) -> windowCalls[kind] = (windowCalls[kind] ?: 0) + redirectIn(type, call.first, call.second) }

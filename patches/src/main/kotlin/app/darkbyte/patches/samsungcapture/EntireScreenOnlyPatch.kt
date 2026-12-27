@@ -56,7 +56,7 @@ private val entireScreenOnlyLogicPatch = patch(
 
 @Suppress("unused")
 val entireScreenOnlyPatch = patch(
-    name = "Disable share one app toggle (⚠ Experimental)",
+    name = "Disable share one app toggle",
     description = "Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default.",
     default = true,
 ) {

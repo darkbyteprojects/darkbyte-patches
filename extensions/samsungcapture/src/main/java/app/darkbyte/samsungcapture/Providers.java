@@ -1,14 +1,21 @@
 package app.darkbyte.samsungcapture;
 
+import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.ContentResolver;
 import android.content.ContentValues;
+import android.content.Context;
 import android.database.ContentObserver;
 import android.database.Cursor;
-import android.os.CancellationSignal;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.provider.MediaStore;
 import android.util.Log;
+
+import java.util.Collections;
+import java.util.List;
 
 /**
  * Writes and calls to content providers in Samsung capture. Several are One UI's own (Samsung's media provider
@@ -29,6 +36,51 @@ public final class Providers {
         if (!missing && !(e instanceof SecurityException)) return false;
         Log.w(Projection.TAG, "provider " + authority + " skipped: " + e.getMessage());
         return true;
+    }
+
+    /**
+     * Trashes a media item (screen recording video or screenshot) using standard MediaStore.createTrashRequest on Android 11+
+     * so that system permission dialog appears, respecting Allow/Deny, and placing the item in Samsung Gallery's Recycle Bin when allowed.
+     */
+    public static int deleteMedia(Context context, Uri uri) {
+        if (context == null || uri == null) return 0;
+        Context app = context.getApplicationContext() != null ? context.getApplicationContext() : context;
+
+        // On Android 11+ (API 30+), use standard MediaStore.createTrashRequest
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                ContentResolver resolver = app.getContentResolver();
+                List<Uri> uris = Collections.singletonList(uri);
+                PendingIntent pi = MediaStore.createTrashRequest(resolver, uris, true);
+
+                if (context instanceof Activity) {
+                    ((Activity) context).startIntentSenderForResult(
+                            pi.getIntentSender(),
+                            1099,
+                            null,
+                            0,
+                            0,
+                            0
+                    );
+                    Log.i(Projection.TAG, "Started MediaStore createTrashRequest for " + uri);
+                    return 1;
+                } else {
+                    pi.send();
+                    Log.i(Projection.TAG, "Sent MediaStore createTrashRequest PendingIntent for " + uri);
+                    return 1;
+                }
+            } catch (Throwable e) {
+                Log.w(Projection.TAG, "createTrashRequest failed for " + uri + ": " + e.getMessage());
+            }
+        }
+
+        // Fallback for older Android versions
+        try {
+            return app.getContentResolver().delete(uri, null, null);
+        } catch (Throwable e) {
+            Log.w(Projection.TAG, "ContentResolver delete failed for " + uri + ": " + e.getMessage());
+            return 0;
+        }
     }
 
     public static Uri insert(ContentResolver resolver, Uri uri, ContentValues values) {

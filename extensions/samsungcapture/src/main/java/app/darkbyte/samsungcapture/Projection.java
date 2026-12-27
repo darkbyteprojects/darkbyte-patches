@@ -12,6 +12,7 @@ import android.media.projection.MediaProjectionManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.UserHandle;
 import android.service.quicksettings.TileService;
 import android.util.Log;
 
@@ -75,6 +76,16 @@ public final class Projection {
 
     public static void startRecorderService(Context context, boolean fromQuickPanel, boolean flag) {
         startRecorderService(context, fromQuickPanel);
+    }
+
+    /**
+     * ScreenRecorderUtils.startRecorderServiceByActivity (DeX mode in v6.2.44.29):
+     * Samsung Capture starts a ScreenRecorderStarterActivity which directly calls startService,
+     * bypassing the consent flow. Redirect here to go through ConsentActivity instead.
+     */
+    public static void startRecorderServiceByActivity(Context context, String action, UserHandle userHandle) {
+        Log.i(TAG, "startRecorderServiceByActivity intercepted, redirecting to consent flow");
+        startRecorderService(context, false);
     }
 
     /** Keeps ongoing/non-clear flags on rebuilt recorder notifications so shade dismissal doesn't drop them. */

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0",
+  "version": "1.8.0-dev.2",
   "patches": [
     {
       "name": "Change package name",
@@ -145,7 +145,7 @@
       "options": []
     },
     {
-      "name": "Disable share one app toggle (⚠ Experimental)",
+      "name": "Disable share one app toggle",
       "description": "Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default.",
       "default": true,
       "category": null,
@@ -522,6 +522,40 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock selfie camera",
+      "description": "Unlocks the selfie camera button on the screen recording floating toolbar.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.samsung.android.app.smartcapture",
+          "name": "Samsung Capture",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F12828",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.2.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
+            },
+            {
+              "version": "6.2.44.29",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": "needs Android 13 or newer"
             }
           ]
         }

@@ -4,9 +4,9 @@
 
 ---
 
-## CREX (in.cricketexchange.app.cricketexchange)
+## <img src="https://publicmetadata.co.uk/in.cricketexchange.app.cricketexchange" width="28" height="28" align="absmiddle" alt=""> CREX
 
-**Supported versions:** `26.12.05`
+**Package:** `in.cricketexchange.app.cricketexchange`   |   **Supported versions:** `26.12.05`
 
 | Patch | Details |
 |---|---|
@@ -15,9 +15,9 @@
 
 ---
 
-## Dainik Bhaskar (com.ak.ta.dainikbhaskar.activity)
+## <img src="https://publicmetadata.co.uk/com.ak.ta.dainikbhaskar.activity" width="28" height="28" align="absmiddle" alt=""> Dainik Bhaskar
 
-**Supported versions:** `17.4.0` `17.5.0`
+**Package:** `com.ak.ta.dainikbhaskar.activity`   |   **Supported versions:** `17.4.0` `17.5.0`
 
 | Patch | Details |
 |---|---|
@@ -27,9 +27,9 @@
 
 ---
 
-## Divya Bhaskar (com.ak.ta.divya.bhaskar.activity)
+## <img src="https://publicmetadata.co.uk/com.ak.ta.divya.bhaskar.activity" width="28" height="28" align="absmiddle" alt=""> Divya Bhaskar
 
-**Supported versions:** `17.4.0`
+**Package:** `com.ak.ta.divya.bhaskar.activity`   |   **Supported versions:** `17.4.0`
 
 | Patch | Details |
 |---|---|
@@ -40,9 +40,9 @@
 
 ---
 
-## HabitKit (com.roehl.habitkit)
+## <img src="https://publicmetadata.co.uk/com.roehl.habitkit" width="28" height="28" align="absmiddle" alt=""> HabitKit
 
-**Supported versions:** `1.19.5`
+**Package:** `com.roehl.habitkit`   |   **Supported versions:** `1.19.5`
 
 | Patch | Details |
 |---|---|
@@ -51,9 +51,9 @@
 
 ---
 
-## Hindu Calendar (com.alokmandavgane.hinducalendar)
+## <img src="https://publicmetadata.co.uk/com.alokmandavgane.hinducalendar" width="28" height="28" align="absmiddle" alt=""> Hindu Calendar
 
-**Supported versions:** `9.4.0`
+**Package:** `com.alokmandavgane.hinducalendar`   |   **Supported versions:** `9.4.0`
 
 | Patch | Details |
 |---|---|
@@ -61,9 +61,9 @@
 
 ---
 
-## Samsung Capture (com.samsung.android.app.smartcapture)
+## <img src=".github/assets/samsung-capture-icon.png" width="28" height="28" align="absmiddle" alt=""> Samsung Capture
 
-**Supported versions:** `6.2.12` `6.2.44.29`
+**Package:** `com.samsung.android.app.smartcapture`   |   **Supported versions:** `6.2.12` `6.2.44.29`
 
 | Patch | Details |
 |---|---|

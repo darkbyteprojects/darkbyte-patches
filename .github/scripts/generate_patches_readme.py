@@ -23,7 +23,7 @@ from pathlib import Path
 # Add the Play Store app icons to the generated README and PATCHES.md.
 # Set this to true if you want to display app icons in your readme patches list.
 #
-INCLUDE_APP_ICONS = False
+INCLUDE_APP_ICONS = True
 
 #
 # Icons to use instead of the Play Store icon, keyed by package name.
@@ -34,12 +34,13 @@ INCLUDE_APP_ICONS = False
 #
 ICON_OVERRIDES = {
     "universal": ".github/assets/universal-icon.svg",
+    "com.samsung.android.app.smartcapture": ".github/assets/samsung-capture-icon.png",
     # "com.example.app": "https://example.com/icon.png",
 }
 
 
 if len(sys.argv) < 3:
-    print("Usage: generate_patches_readme.py <owner/repo> <branch> [json] [README] [PATCHES]")
+    print("Usage: generate_patches_readme.py <darkbyteprojects/darkbyte-patches> <dev> [json] [README] [PATCHES]")
     sys.exit(1)
 
 repo_full = sys.argv[1]
@@ -213,9 +214,8 @@ def resolve_icons(package_names, existing):
 
 
 def app_anchor(app_name, package_name):
-    """Unique anchor for an app section heading: `## Name (package)`, or `## Name`
-    for the universal patches, which have no package."""
-    return anchor(f"{app_name} ({package_name})" if package_name else app_name)
+    """GitHub anchor for an app section heading `## Name`."""
+    return anchor(app_name)
 
 
 def version_labels(targets):
@@ -295,28 +295,34 @@ def versions_line(targets):
 def index_row(index, app_name, package_name, count, labels):
     """One row of the compact README index table."""
     app_cell = f"[**{markdown_cell(app_name)}**](PATCHES.md#{app_anchor(app_name, package_name)})"
-    icon = app_icon(package_name, 24, inline=True)
-    if icon:
-        app_cell = f"{icon} {app_cell}"
     version_cell = ", ".join(f"`{escape(label)}`" for label in labels) if labels else "—"
     package_cell = (
         f"[`{escape(package_name, quote=False)}`]({play_store_link(package_name)})"
         if package_name
         else "—"
     )
+    if INCLUDE_APP_ICONS:
+        icon_cell = app_icon(package_name, 24) or "—"
+        return f"| {index} | {icon_cell} | {app_cell} | {count} | {version_cell} | {package_cell} |"
     return f"| {index} | {app_cell} | {count} | {version_cell} | {package_cell} |"
 
 
 def build_readme_section():
     """Build the compact app index table for the README."""
+    header = (
+        "| # | Icon | App | Patches | Version | Package |"
+        if INCLUDE_APP_ICONS
+        else "| # | App | Patches | Version | Package |"
+    )
+    separator = "|---|---|---|---|---|---|" if INCLUDE_APP_ICONS else "|---|---|---|---|---|"
     lines = [
         f"> **[v{ver}](https://github.com/{owner}/{repo}/releases/tag/v{ver})**"
         f"&nbsp;&nbsp;&middot;&nbsp;&nbsp;`{branch}`&nbsp;&nbsp;&middot;&nbsp;&nbsp;"
         f"{totals_label()}"
         f"&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)",
         "",
-        "| # | App | Patches | Version | Package |",
-        "|---|---|---|---|---|",
+        header,
+        separator,
     ]
 
     for index, entry in enumerate(sorted_packages, start=1):
@@ -337,13 +343,10 @@ def build_readme_section():
     return "\n".join(lines)
 
 
-def icon_lines(package_name):
-    """Icon below an app section heading, or nothing if there is no icon.
-
-    Not in the heading, which would change its anchor.
-    """
-    icon = app_icon(package_name, 48)
-    return [icon, ""] if icon else []
+def app_heading(app_name, package_name):
+    """Heading for an app section with the icon on the left of the app name."""
+    icon = app_icon(package_name, 28, inline=True)
+    return f"## {icon} {app_name}" if icon else f"## {app_name}"
 
 
 def build_patches_doc():
@@ -362,14 +365,14 @@ def build_patches_doc():
     for entry in sorted_packages:
         package_name = entry["package"]
         patches = list(entry["patches"].values())
-        sections.append(f"## {entry['name']} ({package_name})")
+        sections.append(app_heading(entry["name"], package_name))
         sections.append("")
-        sections.extend(icon_lines(package_name))
 
+        package_info = f"**Package:** `{escape(package_name, quote=False)}`"
         versions = versions_line(entry["targets"])
-        if versions:
-            sections.append(versions)
-            sections.append("")
+        meta_line = f"{package_info}   |   {versions}" if versions else package_info
+        sections.append(meta_line)
+        sections.append("")
 
         sections.append(patches_table(patches))
         sections.append("")
@@ -377,9 +380,8 @@ def build_patches_doc():
         sections.append("")
 
     if universal:
-        sections.append("## Universal")
+        sections.append(app_heading("Universal", ""))
         sections.append("")
-        sections.extend(icon_lines(""))
         sections.append(patches_table(list(universal.values())))
         sections.append("")
 
@@ -400,6 +402,19 @@ readme = readme.replace(
     f"https://morphe.software/add-source?github={repo_full}",
 )
 readme = readme.replace("https://github.com/xyz-user/xyz-patches", f"https://github.com/{repo_full}")
+
+# On pre-release branch(dev), show the latest pre-release (falling back to stable).
+# On main branch, show only the latest stable release.
+release_badge_query = (
+    "?include_prereleases&style=for-the-badge&color=16A34A"
+    if branch == "dev"
+    else "?style=for-the-badge&color=16A34A"
+)
+readme = re.sub(
+    rf"https://img\.shields\.io/github/v/release/{re.escape(repo_full)}\?[^\s)\"']*",
+    f"https://img.shields.io/github/v/release/{repo_full}{release_badge_query}",
+    readme,
+)
 
 icons = (
     resolve_icons(

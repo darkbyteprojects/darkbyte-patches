@@ -175,22 +175,14 @@ internal object GetNewsDetailFetchFromNetworkFingerprint : Fingerprint(
     name = "fetchFromNetwork",
     returnType = "Ljava/lang/Object;"
 )
-
-internal object NewsDetailOnViewCreatedFingerprint : Fingerprint(
-    definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/ui/NewsDetailFragment;",
-    name = "onViewCreated",
-    returnType = "V",
-    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
-)
-
 internal object NewsDetailSetupToolbarFingerprint : Fingerprint(
     definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/ui/NewsDetailFragment;",
     name = "setupToolbar",
-    returnType = "V",
-    custom = { method, _ ->
-        method.parameterTypes.isNotEmpty() &&
-            method.parameterTypes[0] == "Lcom/google/android/material/appbar/MaterialToolbar;"
-    }
+    parameters = listOf(
+        "Lcom/google/android/material/appbar/MaterialToolbar;",
+        "Lpwa;"
+    ),
+    returnType = "V"
 )
 
 internal object UpdateOptionMenuShareNudgeStateFingerprint : Fingerprint(

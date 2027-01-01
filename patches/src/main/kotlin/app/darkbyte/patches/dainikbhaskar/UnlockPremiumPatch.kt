@@ -195,10 +195,7 @@ private val injectApiToolbarButtonPatch = patch {
                     """
                 )
             }
-        } catch (ignored: Throwable) {
-        }
 
-        try {
             UpdateOptionMenuShareNudgeStateFingerprint.method.addInstructions(
                 0,
                 """
@@ -250,13 +247,7 @@ private val forceActivePremiumStatusUiPatch = patch {
             SubscriptionStatusEmitFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range {p0 .. p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)Z
-                    move-result v0
-                    if-eqz v0, :cond_allow_emit
-                    sget-object v0, Lewc;->a:Lewc;
-                    return-object v0
-                    :cond_allow_emit
-                    nop
+                    invoke-static/range {p0 .. p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)V
                 """
             )
         } catch (ignored: Throwable) {

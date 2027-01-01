@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.8.1-dev.1** (`dev`) · **16 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.8.1-dev.2** (`dev`) · **16 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -17,7 +17,7 @@
 
 ## <img src="https://publicmetadata.co.uk/com.ak.ta.dainikbhaskar.activity" width="28" height="28" align="absmiddle" alt=""> Dainik Bhaskar
 
-**Package:** `com.ak.ta.dainikbhaskar.activity`   |   **Supported versions:** `17.4.0` `17.5.0`
+**Package:** `com.ak.ta.dainikbhaskar.activity`   |   **Supported versions:** `17.5.0`
 
 | Patch | Details |
 |---|---|

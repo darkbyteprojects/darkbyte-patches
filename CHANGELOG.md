@@ -1,3 +1,9 @@
+## [1.8.1-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.8.1-dev.1...v1.8.1-dev.2) (2027-01-01)
+
+### 🚀 Updated App Support
+
+* **Dainik Bhaskar:** Drop support for version `17.4.0` ([8add219](https://github.com/darkbyteprojects/darkbyte-patches/commit/8add219423783b561dddf91657c6535b8c1c32c4))
+
 ## [1.8.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.8.0...v1.8.1-dev.1) (2026-12-27)
 
 ### 🐛 Bug Fixes

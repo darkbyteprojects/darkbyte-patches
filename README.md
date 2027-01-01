@@ -29,12 +29,12 @@
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.8.1-dev.1](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.8.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**16 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.8.1-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/releases/tag/v1.8.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**16 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | Icon | App | Patches | Version | Package |
 |---|---|---|---|---|---|
 | 1 | <img src="https://publicmetadata.co.uk/in.cricketexchange.app.cricketexchange" width="24" height="24" alt=""> | [**CREX**](PATCHES.md#crex) | 2 | `26.12.05` | [`in.cricketexchange.app.cricketexchange`](https://play.google.com/store/apps/details?id=in.cricketexchange.app.cricketexchange) |
-| 2 | <img src="https://publicmetadata.co.uk/com.ak.ta.dainikbhaskar.activity" width="24" height="24" alt=""> | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar) | 3 | `17.4.0`, `17.5.0` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
+| 2 | <img src="https://publicmetadata.co.uk/com.ak.ta.dainikbhaskar.activity" width="24" height="24" alt=""> | [**Dainik Bhaskar**](PATCHES.md#dainik-bhaskar) | 3 | `17.5.0` | [`com.ak.ta.dainikbhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.dainikbhaskar.activity) |
 | 3 | <img src="https://publicmetadata.co.uk/com.ak.ta.divya.bhaskar.activity" width="24" height="24" alt=""> | [**Divya Bhaskar**](PATCHES.md#divya-bhaskar) | 4 | `17.4.0` | [`com.ak.ta.divya.bhaskar.activity`](https://play.google.com/store/apps/details?id=com.ak.ta.divya.bhaskar.activity) |
 | 4 | <img src="https://publicmetadata.co.uk/com.roehl.habitkit" width="24" height="24" alt=""> | [**HabitKit**](PATCHES.md#habitkit) | 2 | `1.19.5` | [`com.roehl.habitkit`](https://play.google.com/store/apps/details?id=com.roehl.habitkit) |
 | 5 | <img src="https://publicmetadata.co.uk/com.alokmandavgane.hinducalendar" width="24" height="24" alt=""> | [**Hindu Calendar**](PATCHES.md#hindu-calendar) | 1 | `9.4.0` | [`com.alokmandavgane.hinducalendar`](https://play.google.com/store/apps/details?id=com.alokmandavgane.hinducalendar) |

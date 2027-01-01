@@ -112,7 +112,7 @@ private val unlockEpaperSubPatch = patch {
                 0,
                 """
                     const-string v0, "subscription_expire_open_epaper"
-                    invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/subscription/ui/EpaperDetailSubscriptionIntroFragment;->i(Ljava/lang/String;)V
+                    invoke-virtual {p0, v0}, Lcom/dainikbhaskar/epaper/epaperedition/ui/EpaperDetailSubscriptionIntroFragment;->i(Ljava/lang/String;)V
                 """
             )
         } catch (ignored: Throwable) {
@@ -126,6 +126,7 @@ private val removeBlockerPromptsSubPatch = patch {
             0,
             """
                invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+               return-void
             """
         )
     }
@@ -183,6 +184,17 @@ private val newsDetailApiVersionPatch = patch {
 private val injectApiToolbarButtonPatch = patch {
     execute {
         try {
+            NewsDetailOnViewCreatedFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static {p0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->setFragmentRef(Ljava/lang/Object;)V
+                    invoke-static {p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->injectApiToggleButtonFromView(Ljava/lang/Object;)V
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
+
+        try {
             val setupMethod = NewsDetailSetupToolbarFingerprint.method
 
             val setupInsns = setupMethod.implementation!!.instructions
@@ -195,7 +207,10 @@ private val injectApiToolbarButtonPatch = patch {
                     """
                 )
             }
+        } catch (ignored: Throwable) {
+        }
 
+        try {
             UpdateOptionMenuShareNudgeStateFingerprint.method.addInstructions(
                 0,
                 """
@@ -244,10 +259,32 @@ private val forceActivePremiumStatusUiPatch = patch {
         )
 
         try {
+            Vg4ExecuteFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static {p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->createActiveSubscriptionFlow(Ljava/lang/Object;)Ljava/lang/Object;
+                    move-result-object v0
+                    if-eqz v0, :cond_orig_flow
+                    check-cast v0, Lxp4;
+                    return-object v0
+                    :cond_orig_flow
+                    nop
+                """
+            )
+        } catch (ignored: Throwable) {
+        }
+
+        try {
             SubscriptionStatusEmitFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range {p0 .. p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)V
+                    invoke-static/range {p0 .. p1}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->forceActivePremiumState(Ljava/lang/Object;Ljava/lang/Object;)Z
+                    move-result v0
+                    if-eqz v0, :cond_allow_emit
+                    sget-object v0, Lewc;->a:Lewc;
+                    return-object v0
+                    :cond_allow_emit
+                    nop
                 """
             )
         } catch (ignored: Throwable) {
@@ -257,37 +294,39 @@ private val forceActivePremiumStatusUiPatch = patch {
 
 private val restrictLoginToEpaperAndProfilePatch = patch {
     execute {
-        // 1. Capture current LoginFlowControllerDeepLinkData in LoginFlowControllerFragment.onCreate
-        val onCreateMethod = LoginFlowControllerOnCreateFingerprint.method
-        val onCreateInsns = onCreateMethod.implementation!!.instructions
-        val returnIdx = onCreateInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
-        if (returnIdx >= 0) {
-            onCreateMethod.addInstructions(
-                returnIdx,
-                """
-                    iget-object v0, p0, Lcom/dainikbhaskar/loginprofilepreferences/ui/LoginFlowControllerFragment;->c:Lcom/dainikbhaskar/libraries/actions/data/LoginFlowControllerDeepLinkData;
-                    invoke-static {v0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->setCurrentLoginSource(Ljava/lang/Object;)V
-                """
-            )
-        }
+        try {
+            val onCreateMethod = LoginFlowControllerOnCreateFingerprint.method
+            val onCreateInsns = onCreateMethod.implementation!!.instructions
+            val returnIdx = onCreateInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+            if (returnIdx >= 0) {
+                onCreateMethod.addInstructions(
+                    returnIdx,
+                    """
+                        iget-object v0, p0, Lcom/dainikbhaskar/loginprofilepreferences/ui/LoginFlowControllerFragment;->c:Lcom/dainikbhaskar/libraries/actions/data/LoginFlowControllerDeepLinkData;
+                        invoke-static {v0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->setCurrentLoginSource(Ljava/lang/Object;)V
+                    """
+                )
+            }
+        } catch (ignored: Throwable) {}
 
-        // 2. In LoginFlowControllerFragment.onViewCreated, if source is not allowed, complete flow via reflection helper
-        val onViewCreatedMethod = LoginFlowControllerOnViewCreatedFingerprint.method
-        val viewCreatedInsns = onViewCreatedMethod.implementation!!.instructions
-        val viewCreatedReturnIdx = viewCreatedInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
-        if (viewCreatedReturnIdx >= 0) {
-            onViewCreatedMethod.addInstructions(
-                viewCreatedReturnIdx,
-                """
-                    invoke-static {}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->isCurrentLoginSourceAllowed()Z
-                    move-result v0
-                    if-nez v0, :cond_allow_flow_controller
-                    invoke-static {p0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->handleLoginFlowCancellation(Ljava/lang/Object;)V
-                    :cond_allow_flow_controller
-                    nop
-                """
-            )
-        }
+        try {
+            val onViewCreatedMethod = LoginFlowControllerOnViewCreatedFingerprint.method
+            val viewCreatedInsns = onViewCreatedMethod.implementation!!.instructions
+            val viewCreatedReturnIdx = viewCreatedInsns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+            if (viewCreatedReturnIdx >= 0) {
+                onViewCreatedMethod.addInstructions(
+                    viewCreatedReturnIdx,
+                    """
+                        invoke-static {}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->isCurrentLoginSourceAllowed()Z
+                        move-result v0
+                        if-nez v0, :cond_allow_flow_controller
+                        invoke-static {p0}, Lapp/darkbyte/dainikbhaskar/DainikBhaskarExtension;->handleLoginFlowCancellation(Ljava/lang/Object;)V
+                        :cond_allow_flow_controller
+                        nop
+                    """
+                )
+            }
+        } catch (ignored: Throwable) {}
     }
 }
 

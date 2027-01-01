@@ -56,12 +56,6 @@ internal object OxeQueueTaskFingerprint : Fingerprint(
     )
 )
 
-internal object RegisterScreenCaptureCallbackFingerprint : Fingerprint(
-    filters = listOf(
-        string("ScreenCaptureManager"),
-    )
-)
-
 internal object WebViewSecureFlagFingerprint : Fingerprint(
     filters = listOf(
         string("Gen:Allow Screenshot:"),
@@ -175,14 +169,22 @@ internal object GetNewsDetailFetchFromNetworkFingerprint : Fingerprint(
     name = "fetchFromNetwork",
     returnType = "Ljava/lang/Object;"
 )
+
+internal object NewsDetailOnViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/ui/NewsDetailFragment;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;")
+)
+
 internal object NewsDetailSetupToolbarFingerprint : Fingerprint(
     definingClass = "Lcom/dainikbhaskar/features/newsfeed/detail/ui/NewsDetailFragment;",
     name = "setupToolbar",
-    parameters = listOf(
-        "Lcom/google/android/material/appbar/MaterialToolbar;",
-        "Lpwa;"
-    ),
-    returnType = "V"
+    returnType = "V",
+    custom = { method, _ ->
+        method.parameterTypes.isNotEmpty() &&
+            method.parameterTypes[0] == "Lcom/google/android/material/appbar/MaterialToolbar;"
+    }
 )
 
 internal object UpdateOptionMenuShareNudgeStateFingerprint : Fingerprint(
@@ -226,6 +228,13 @@ internal object SubscriptionStatusEmitFingerprint : Fingerprint(
     name = "emit",
     returnType = "Ljava/lang/Object;",
     custom = { method, _ -> method.parameterTypes.size >= 2 }
+)
+
+internal object Vg4ExecuteFingerprint : Fingerprint(
+    definingClass = "Lvg4;",
+    name = "execute",
+    returnType = "Lxp4;",
+    parameters = listOf("Ljava/lang/Object;")
 )
 
 internal object LoginFlowControllerOnCreateFingerprint : Fingerprint(

@@ -1,26 +1,11 @@
 package app.darkbyte.patches.dainikbhaskar
 
 import app.darkbyte.patches.shared.Constants.DAINIKBHASKAR_COMPATIBILITY
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-
-private val disableScreenCaptureCallbackPatch = patch {
-    execute {
-        try {
-            RegisterScreenCaptureCallbackFingerprint.method.addInstructions(
-                0,
-                """
-                    return-void
-                """
-            )
-        } catch (ignored: Throwable) {
-        }
-    }
-}
 
 private fun clearLiteralSecure(fingerprint: Fingerprint) {
     try {
@@ -30,7 +15,7 @@ private fun clearLiteralSecure(fingerprint: Fingerprint) {
         for ((index, insn) in instructions.withIndex()) {
             if (insn is NarrowLiteralInstruction && (insn.narrowLiteral == 8192 || insn.narrowLiteral == 32768) && insn is OneRegisterInstruction) {
                 val reg = insn.registerA
-                method.replaceInstruction(index, "const/4 v$reg, 0x0")
+                method.replaceInstruction(index, "const v$reg, 0x0")
             }
         }
     } catch (ignored: Throwable) {
@@ -56,8 +41,6 @@ val removeScreenshotDetectionPatch = patch(
     default = true
 ) {
     compatibleWith(DAINIKBHASKAR_COMPATIBILITY)
-
-    dependsOn(disableScreenCaptureCallbackPatch)
     dependsOn(removeWebViewFlagSecurePatch)
     dependsOn(removeEpaperDestinationFlagSecurePatch)
 }

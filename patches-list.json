@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0",
+  "version": "1.8.1-dev.2",
   "patches": [
     {
       "name": "Change package name",
@@ -62,12 +62,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "17.4.0",
+              "version": "17.5.0",
               "versionCodes": {
-                "ARM64_V8A": 706,
-                "ARMEABI_V7A": 706,
-                "X86_64": 706,
-                "X86": 706
+                "ARM64_V8A": 707,
+                "ARMEABI_V7A": 707,
+                "X86_64": 707,
+                "X86": 707
               },
               "isExperimental": false,
               "minSdk": null,
@@ -330,12 +330,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "17.4.0",
+              "version": "17.5.0",
               "versionCodes": {
-                "ARM64_V8A": 706,
-                "ARMEABI_V7A": 706,
-                "X86_64": 706,
-                "X86": 706
+                "ARM64_V8A": 707,
+                "ARMEABI_V7A": 707,
+                "X86_64": 707,
+                "X86": 707
               },
               "isExperimental": false,
               "minSdk": null,
@@ -453,12 +453,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "17.4.0",
+              "version": "17.5.0",
               "versionCodes": {
-                "ARM64_V8A": 706,
-                "ARMEABI_V7A": 706,
-                "X86_64": 706,
-                "X86": 706
+                "ARM64_V8A": 707,
+                "ARMEABI_V7A": 707,
+                "X86_64": 707,
+                "X86": 707
               },
               "isExperimental": false,
               "minSdk": null,
